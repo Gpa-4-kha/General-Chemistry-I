@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>General Chemistry I — منصة المراجعة النهائية (MCQ) | ⭐ By Gpa 4</title>
+  <meta name="description" content="منصة تفاعلية شاملة لمراجعة الكيمياء العامة (General Chemistry I) لامتحان الفاينل (اختيار من متعدد بالكامل): شرح من الصفر، ملخصات، قوانين، مسائل خطوة بخطوة، بنك أسئلة Zumdahl الكامل، جدول دوري تفاعلي، ومحاكاة امتحان 60 سؤال MCQ." />
+
+  <!-- Open Graph Meta Tags (معاينة واتساب وتليجرام) -->
+  <!-- بعد الرفع على GitHub Pages عدّل رابط og:image و og:url بالرابط الكامل لموقعك -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="General Chemistry I — المراجعة النهائية الشاملة (MCQ) ⭐ By Gpa 4" />
+  <meta property="og:description" content="شرح من الصفر وملخصات لكل الشباتر، بنك أسئلة Zumdahl محلول بالكامل بشرح كل اختيار، جدول دوري تفاعلي، ومحاكاة فاينل 60 سؤال MCQ." />
+  <meta property="og:image" content="preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="./" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Cairo (Arabic), Inter (English), JetBrains Mono (Equations & Timer) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- خلفية كيميائية متحركة هادئة -->
+  <canvas id="chemCanvas" aria-hidden="true"></canvas>
+
+  <!-- شاشة البداية لتهيئة الصوت والترحيب -->
+  <div id="startOverlay" class="start-overlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+    <div class="start-card">
+      <div class="start-atom-icon" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="atom-svg">
+          <ellipse cx="60" cy="60" rx="50" ry="18" class="orbit orbit-1" />
+          <ellipse cx="60" cy="60" rx="50" ry="18" class="orbit orbit-2" />
+          <ellipse cx="60" cy="60" rx="50" ry="18" class="orbit orbit-3" />
+          <circle cx="60" cy="60" r="11" class="nucleus" />
+          <circle cx="110" cy="60" r="4.5" class="electron e1" />
+          <circle cx="35" cy="44" r="4.5" class="electron e2" />
+          <circle cx="85" cy="76" r="4.5" class="electron e3" />
+        </svg>
+      </div>
+      <div class="gpa-pill">⭐ By Gpa 4</div>
+      <h1 id="startTitle" class="en" dir="ltr">General Chemistry I</h1>
+      <p class="start-subtitle ar">منصتك التفاعلية الشاملة لتقفيل امتحان الفاينل (MCQ بالكامل) — الخميس 31 ديسمبر 2026 (9:00 – 11:00 صباحاً)</p>
+      <p class="start-subtitle-en en" dir="ltr">100% MCQ Interactive Final Exam Hub • Thu, Dec 31, 2026 (9:00 – 11:00 AM)</p>
+
+      <div class="start-countdown-mini" id="overlayCountdown" dir="ltr">--d : --h : --m : --s</div>
+
+      <div class="start-actions">
+        <button id="startWithAudioBtn" class="btn btn-primary btn-lg">
+          <span>🚀 ابدأ الآن (مع المؤثرات الصوتية)</span>
+        </button>
+        <button id="startMutedBtn" class="btn btn-ghost">
+          <span>🔇 ابدأ بدون صوت</span>
+        </button>
+      </div>
+
+      <div class="start-footer-link">
+        <a href="https://chat.whatsapp.com/LWSDPCz8sfODkHysdMdpkQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-inline">
+          💬 انضم للجروب
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي الثابت -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group" id="brandHomeBtn" role="button" tabindex="0" title="العودة للرئيسية">
+        <div class="brand-logo" aria-hidden="true">⚗️</div>
+        <div class="brand-text">
+          <div class="brand-title en" dir="ltr">General Chemistry I</div>
+          <div class="brand-sub">
+            <span class="gpa-badge-sm">⭐ By Gpa 4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="countdown-chip" id="topCountdownChip" title="الوقت المتبقي على امتحان الفاينل: الخميس 31 ديسمبر 2026 الساعة 9 صباحاً">
+        <span class="cd-dot"></span>
+        <span class="cd-label ar">باقي للفاينل:</span>
+        <span id="navCountdown" class="cd-time en" dir="ltr">--:--:--</span>
+      </div>
+
+      <div class="topbar-controls">
+        <button id="toggleArBtn" class="ctrl-btn" title="إخفاء أو إظهار الشرح العربي للتدريب على لغة الامتحان">
+          <span class="ctrl-icon">🌐</span>
+          <span id="toggleArText">إخفاء العربي</span>
+        </button>
+        <button id="toggleSoundBtn" class="ctrl-btn icon-only" title="كتم أو تشغيل الصوت" aria-label="تبديل الصوت">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <a href="https://chat.whatsapp.com/LWSDPCz8sfODkHysdMdpkQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          <span>💬</span>
+          <span>انضم للجروب</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- شريط التنقل الرئيسي -->
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <div class="main-nav-inner" id="mainNav">
+        <button class="nav-pill active" data-view="home">🏠 <span class="ar">الرئيسية</span><span class="en-only-label en">Home</span></button>
+        <button class="nav-pill" data-view="placement">🎯 <span class="ar">تحديد المستوى (25)</span><span class="en-only-label en">Placement (25)</span></button>
+        <button class="nav-pill nav-ch1" data-view="chapter" data-ch="ch1">🧪 <span class="ar">شابتر 1</span><span class="en-only-label en">Ch. 1</span></button>
+        <button class="nav-pill nav-ch2" data-view="chapter" data-ch="ch2">⚛️ <span class="ar">شابتر 2</span><span class="en-only-label en">Ch. 2</span></button>
+        <button class="nav-pill nav-ch3" data-view="chapter" data-ch="ch3">🌈 <span class="ar">شابتر 3</span><span class="en-only-label en">Ch. 3</span></button>
+        <button class="nav-pill nav-ch4" data-view="chapter" data-ch="ch4">🔗 <span class="ar">شابتر 4</span><span class="en-only-label en">Ch. 4</span></button>
+        <button class="nav-pill nav-ch5" data-view="chapter" data-ch="ch5">📚 <span class="ar">ملحق Ch.20</span><span class="en-only-label en">Ch. 20</span></button>
+        <button class="nav-pill" data-view="zumdahl" style="border-color:#c7d2fe;">📘 <span class="ar">بنك Zumdahl</span><span class="en-only-label en">Zumdahl Bank</span></button>
+        <button class="nav-pill nav-final" data-view="final">📝 <span class="ar">الفاينل (60 MCQ)</span><span class="en-only-label en">Final (60 MCQ)</span></button>
+        <button class="nav-pill" data-view="periodic">🧬 <span class="ar">الجدول الدوري</span><span class="en-only-label en">Periodic Table</span></button>
+        <button class="nav-pill" data-view="constants">🔢 <span class="ar">الثوابت والأرقام</span><span class="en-only-label en">Constants</span></button>
+        <button class="nav-pill" data-view="mistakes">⚠️ <span class="ar">الأخطاء الشائعة</span><span class="en-only-label en">Mistakes</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- بانر المستوى والتقدم الديناميكي -->
+  <section class="status-banner" id="statusBanner" aria-label="مستوى الطالب">
+    <div class="status-banner-inner">
+      <div class="status-summary">
+        <div class="status-metric">
+          <span class="metric-label ar">المستوى الكلي</span>
+          <span class="metric-label en-only-label en">Overall Level</span>
+          <span class="metric-value" id="overallLevelBadge">لم يبدأ بعد</span>
+        </div>
+        <div class="status-metric">
+          <span class="metric-label ar">الدرجة المتوقعة <small>(تقديرية)</small></span>
+          <span class="metric-label en-only-label en">Est. Grade <small>(Estimate)</small></span>
+          <span class="metric-value highlight" id="estimatedGradeBadge">--%</span>
+        </div>
+        <div class="status-metric">
+          <span class="metric-label ar">تم إنجازه</span>
+          <span class="metric-label en-only-label en">Completed</span>
+          <span class="metric-value" id="completedCountBadge">0 / 5</span>
+        </div>
+      </div>
+
+      <div class="status-chapters" id="bannerChaptersRow">
+        <!-- يمتلئ تلقائياً بمستوى كل شابتر بلونه -->
+      </div>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي -->
+  <main id="appMain" class="app-main">
+    <!-- ==================== 1. الصفحة الرئيسية ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-top-row">
+          <span class="hero-tag">⭐ By Gpa 4 • General Chemistry I (C101 • 100% MCQ)</span>
+          <span class="hero-exam-date en" dir="ltr">📅 Thu, Dec 31, 2026 • 09:00 – 11:00 AM</span>
+        </div>
+
+        <h2 class="hero-title ar">من الصفر للتقفيل في الكيمياء العامة (نظام الاختيارات MCQ) ⚗️</h2>
+        <h2 class="hero-title en-only-label en" dir="ltr">General Chemistry I — 100% MCQ Final Exam Prep ⚗️</h2>
+        <p class="hero-desc ar">
+          المنصة بالكامل متظبطة على نظام <strong>الاختيار من متعدد (MCQ فقط)</strong>: شرح من الصفر، ملخصات مركزة، قوانين ومسائل محلولة، <strong>كتاب أسئلة Zumdahl محلول بالكامل</strong> بشرح ليه الإجابة الصح صح وليه كل اختيار تاني غلط، ومحاكي فاينل 60 سؤال MCQ بتايمر ساعتين.
+        </p>
+        <p class="hero-desc en" dir="ltr">
+          100% Multiple-Choice exam preparation: conceptual explanations, formulas, worked problems, the complete solved Zumdahl Question Bank with option-by-option rationales, interactive periodic table, and a 60-MCQ Final Simulator.
+        </p>
+
+        <div class="hero-countdown-box">
+          <div class="cd-box-title ar">⏳ العد التنازلي للجنة الفاينل (الخميس 31 ديسمبر 2026 — 9:00 ص)</div>
+          <div class="cd-box-title en-only-label en" dir="ltr">⏳ Countdown to Final Exam (Thu Dec 31, 2026 — 09:00 AM)</div>
+          <div class="cd-grid" dir="ltr" id="heroCountdownGrid">
+            <div class="cd-unit"><span id="cdDays">00</span><small>Days</small></div>
+            <div class="cd-unit"><span id="cdHours">00</span><small>Hours</small></div>
+            <div class="cd-unit"><span id="cdMins">00</span><small>Mins</small></div>
+            <div class="cd-unit"><span id="cdSecs">00</span><small>Secs</small></div>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <button class="btn btn-primary btn-lg" onclick="App.navigate('placement')">
+            🎯 <span class="ar">اختبار تحديد المستوى (25 سؤال • 5 لكل شابتر)</span><span class="en-only-label en">Placement Test (25 MCQs)</span>
+          </button>
+          <button class="btn btn-secondary btn-lg" onclick="App.navigate('zumdahl')">
+            📘 <span class="ar">بنك أسئلة Zumdahl الكامل</span><span class="en-only-label en">Full Zumdahl Question Bank</span>
+          </button>
+          <button class="btn btn-accent btn-lg" onclick="App.navigate('final')">
+            📝 <span class="ar">محاكي الفاينل (60 سؤال MCQ)</span><span class="en-only-label en">60-MCQ Final Simulator</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- خانة: الموقع بيقدملك إيه وتستفيد منه إزاي -->
+      <div class="card info-guide-card">
+        <div class="card-header-flex">
+          <div>
+            <h3 class="ar">💡 الموقع بيقدملك إيه وتستفيد منه إزاي؟</h3>
+            <h3 class="en-only-label en" dir="ltr">💡 What This Platform Offers &amp; How to Use It</h3>
+          </div>
+          <span class="gpa-badge-sm">⭐ By Gpa 4</span>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-item">
+            <div class="guide-num">1</div>
+            <div>
+              <h4 class="ar">تحديد مستوى دقيق (25 سؤال — 5 لكل شابتر)</h4>
+              <h4 class="en-only-label en" dir="ltr">1. 25-Question Diagnostic (5 per Chapter)</h4>
+              <p class="ar">بيقيس مستواك الفعلي في كل شابتر بدقة ويرشحلك تبدأ من الصفر ولا تركز على شباتر معينة، وتقدر تتخطاه وتختار الشباتر بنفسك في أي وقت.</p>
+              <p class="en" dir="ltr">Evaluates your strength in every single chapter with 5 targeted MCQs each, or skip anytime and pick your own route.</p>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-num">2</div>
+            <div>
+              <h4 class="ar">وضعين للمذاكرة + زرار إخفاء العربي</h4>
+              <h4 class="en-only-label en" dir="ltr">2. Dual Study Modes + Language Toggle</h4>
+              <p class="ar">جوه كل شابتر فيه <strong>"شرح من الصفر"</strong> و<strong>"ملخص مراجعة سريعة"</strong> وقوانين ومسائل خطوة بخطوة. وبعد ما تفهم، اضغط <strong>"إخفاء العربي"</strong> فوق للتدريب على لغة ورقة الامتحان.</p>
+              <p class="en" dir="ltr">Switch between "From Scratch" and "Quick Summary" inside each chapter, and hide Arabic anytime for pure English exam mode.</p>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-num">3</div>
+            <div>
+              <h4 class="ar">شرح كامل لكل اختيار (صح وغلط)</h4>
+              <h4 class="en-only-label en" dir="ltr">3. Full Option-by-Option Explanations</h4>
+              <p class="ar">في كل سؤال بتحله (سواء جبته صح أو غلط) بيظهرلك <strong>ليه الإجابة الصح هي الصح وليه كل اختيار من الباقيين غلط</strong> عشان تثبّت الفكرة وتستبعد الاختيارات بذكاء في اللجنة.</p>
+              <p class="en" dir="ltr">Every MCQ explains why the right option works AND why every single wrong option fails — whether you answered right or wrong.</p>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-num">4</div>
+            <div>
+              <h4 class="ar">كتاب Zumdahl الكامل + محاكي فاينل 60 MCQ</h4>
+              <h4 class="en-only-label en" dir="ltr">4. Complete Zumdahl Bank + 60-MCQ Final</h4>
+              <p class="ar">كل أسئلة الاختيار من متعدد في كتاب Zumdahl المرفق (فصول 1، 2، 3، 7، 8، 9، 20) متاحة للتدريب والتصحيح الفوري، مع محاكي فاينل 60 سؤال MCQ بتايمر ساعتين وتقارير مفصلة.</p>
+              <p class="en" dir="ltr">Practice every MCQ from the attached Zumdahl bank (Ch. 1, 2, 3, 7, 8, 9, 20) plus a full 2-hour 60-MCQ Final Exam Simulator.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- خطة المذاكرة الذكية حسب الوقت المتبقي -->
+      <div class="card study-plan-card">
+        <div class="card-header-flex">
+          <div>
+            <h3 class="ar">🗓️ خطة المذاكرة الذكية حسب الوقت الباقي للجنة</h3>
+            <h3 class="en-only-label en" dir="ltr">🗓️ Dynamic Study Plan Based on Remaining Time</h3>
+          </div>
+          <span class="plan-mode-badge" id="studyPlanBadge">جاري الحساب...</span>
+        </div>
+        <div id="studyPlanContainer" class="study-plan-body">
+          <!-- يمتلئ تلقائياً حسب الساعات المتبقية ومستوى الطالب -->
+        </div>
+      </div>
+
+      <!-- كروت الشباتر الخمسة -->
+      <div class="section-heading">
+        <h3 class="ar">📚 شباتر المنهج (مرتبة حسب محاضرات الكورس + ملحق Zumdahl)</h3>
+        <h3 class="en-only-label en" dir="ltr">📚 Course Chapters &amp; Zumdahl Extras</h3>
+      </div>
+      <div id="homeChaptersGrid" class="chapters-grid">
+        <!-- يمتلئ تلقائياً من app.js -->
+      </div>
+
+      <!-- أدوات سريعة -->
+      <div class="section-heading">
+        <h3 class="ar">🛠️ أدوات وبنك أسئلة ليلة الامتحان</h3>
+        <h3 class="en-only-label en" dir="ltr">🛠️ High-Yield Exam Tools &amp; Question Bank</h3>
+      </div>
+      <div class="tools-quick-grid">
+        <button class="tool-card" onclick="App.navigate('zumdahl')">
+          <span class="tool-ico">📘</span>
+          <strong class="ar">بنك أسئلة Zumdahl الكامل</strong>
+          <strong class="en-only-label en">Full Zumdahl MCQ Bank</strong>
+          <small class="ar">كل أسئلة الاختيارات (Ch.1,2,3,7,8,9,20) بشرح كل اختيار</small>
+        </button>
+        <button class="tool-card" onclick="App.navigate('periodic')">
+          <span class="tool-ico">🧬</span>
+          <strong class="ar">الجدول الدوري التفاعلي</strong>
+          <strong class="en-only-label en">Interactive Periodic Table</strong>
+          <small class="ar">118 عنصر بالتوزيع، الاستثناءات، السالبية، والاتجاهات</small>
+        </button>
+        <button class="tool-card" onclick="App.navigate('constants')">
+          <span class="tool-ico">🔢</span>
+          <strong class="ar">صفحة الثوابت والأرقام المهمة</strong>
+          <strong class="en-only-label en">Constants &amp; Prefixes</strong>
+          <small class="ar">كل الثوابت، البادئات، والتحويلات من الملفات</small>
+        </button>
+        <button class="tool-card" onclick="App.navigate('mistakes')">
+          <span class="tool-ico">⚠️</span>
+          <strong class="ar">بنك الأخطاء الشائعة والتريكات</strong>
+          <strong class="en-only-label en">Common Mistakes Bank</strong>
+          <small class="ar">أكثر أخطاء بتضيع درجات + تصحيح أخطاء الطباعة</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. اختبار تحديد المستوى (25 سؤال) ==================== -->
+    <section id="view-placement" class="view">
+      <div class="view-page-tag"><span>⭐ By Gpa 4</span></div>
+      <div id="placementContainer"></div>
+    </section>
+
+    <!-- ==================== 3. عرض الشابتر ==================== -->
+    <section id="view-chapter" class="view">
+      <div class="view-page-tag"><span>⭐ By Gpa 4</span></div>
+      <div id="chapterContainer"></div>
+    </section>
+
+    <!-- ==================== 4. بنك أسئلة Zumdahl الكامل ==================== -->
+    <section id="view-zumdahl" class="view">
+      <div class="view-page-tag"><span>⭐ By Gpa 4</span></div>
+      <div id="zumdahlContainer"></div>
+    </section>
+
+    <!-- ==================== 5. الامتحان النهائي (60 سؤال MCQ فقط) ==================== -->
+    <section id="view-final" class="view">
+      <div class="view-page-tag"><span>⭐ By Gpa 4</span></div>
+      <div id="finalContainer"></div>
+    </section>
+
+    <!-- ==================== 6. الجدول الدوري التفاعلي ==================== -->
+    <section id="view-periodic" class="view">
+      <div class="view-page-tag"><span>⭐ By Gpa 4</span></div>
+      <div id="periodicContainer"></div>
+    </section>
+
+    <!-- ==================== 7. صفحة الثوابت والأرقام المهمة ==================== -->
+    <section id="view-constants" class="view">
+      <div class="view-page-tag"><span>⭐ By Gpa 4</span></div>
+      <div id="constantsContainer"></div>
+    </section>
+
+    <!-- ==================== 8. صفحة الأخطاء الشائعة ==================== -->
+    <section id="view-mistakes" class="view">
+      <div class="view-page-tag"><span>⭐ By Gpa 4</span></div>
+      <div id="mistakesContainer"></div>
+    </section>
+  </main>
+
+  <!-- نافذة التقرير المفصل بعد أي اختبار -->
+  <div id="reportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="gpa-badge-sm">⭐ By Gpa 4</span>
+          <h3 id="reportModalTitle">تقرير الاختبار المفصل</h3>
+        </div>
+        <button class="modal-close" id="closeReportModal" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="reportModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- إشعارات خفيفة (Toast) -->
+  <div id="toastBox" class="toast-box" aria-live="polite"></div>
+
+  <!-- الفوتر الثابت -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="gpa-pill">⭐ By Gpa 4</span>
+        <p class="ar">مبني بدقة من نوتس الدكتور (C101)، كتاب المراجعة النهائية، وبنك أسئلة Zumdahl (نظام اختيارات MCQ بالكامل) — بالتوفيق في الفاينل!</p>
+        <p class="en" dir="ltr">General Chemistry I Final Revision Platform (100% MCQ) • Built strictly from official course materials.</p>
+      </div>
+      <div class="footer-actions">
+        <a href="https://chat.whatsapp.com/LWSDPCz8sfODkHysdMdpkQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          💬 انضم للجروب
+        </a>
+        <button id="resetProgressBtn" class="btn btn-danger-outline btn-sm">
+          🗑️ <span class="ar">مسح التقدم المحفوظ</span><span class="en-only-label en">Reset Progress</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ملفات الشرح والامتحان والأدوات -->
+  <script src="data-chapters-1-2.js"></script>
+  <script src="data-chapters-3-4-5.js"></script>
+  <script src="data-final-exam.js"></script>
+  <script src="data-exams-tools.js"></script>
+
+  <!-- ملفات بنك أسئلة Zumdahl الكامل (MCQ فقط) -->
+  <script src="zumdahl-ch1.js"></script>
+  <script src="zumdahl-ch2.js"></script>
+  <script src="zumdahl-ch3.js"></script>
+  <script src="zumdahl-ch7-p1.js"></script>
+  <script src="zumdahl-ch7-p2.js"></script>
+  <script src="zumdahl-ch8-p1.js"></script>
+  <script src="zumdahl-ch8-p2.js"></script>
+  <script src="zumdahl-ch9.js"></script>
+  <script src="zumdahl-ch20-p1.js"></script>
+  <script src="zumdahl-ch20-p2.js"></script>
+
+  <!-- المحرك الرئيسي -->
+  <script src="app.js"></script>
+</body>
+</html>
