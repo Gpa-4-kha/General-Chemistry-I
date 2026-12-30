@@ -325,7 +325,7 @@ window.CHEM_DATA.chapters.ch1 = {
       whyRightEn: "NaCl is a pure substance made of two different elements (Na and Cl) chemically combined in a fixed 1:1 ratio.",
       whyRightAr: "NaCl مادة نقية متكونة من عنصرين مختلفين بنسبة ثابتة (مركب).",
       whyWrong: [
-        "O₂ contains only one kind of atom, so it is an element. (عنصر مش مركب)",
+        "An O₂ molecule has two atoms, but both are oxygen, so O₂ is a molecular element. A compound must contain at least two different elements. (O₂ جزيء من ذرتين أكسجين، لكنه عنصر جزيئي مش مركب؛ المركب لازم يضم عنصرين مختلفين على الأقل.)",
         "Salt water is a homogeneous mixture whose composition can vary. (مخلوط متجانس)",
         null,
         "Brass (Cu–Zn) is an alloy (homogeneous mixture). (سبيكة/مخلوط متجانس)"
@@ -391,13 +391,13 @@ window.CHEM_DATA.chapters.ch1 = {
       questionEn: "Using the rules of significant figures, calculate (6.167 + 68) / 5.10:",
       options: ["14.5", "15", "14.54", "16"],
       correctIndex: 1,
-      whyRightEn: "Numerator: 6.167 + 68 (0 d.p.) = 74.167 (precise to 0 d.p., i.e., 2 s.f.). Divide: 74.167 / 5.10 (3 s.f.) = 14.54 → round to 2 s.f. = 15.",
-      whyRightAr: "البسط 6.167 + 68 = 74.167 (دقته 0 خانات عشرية = رقمين معنويين). القسمة 14.54 تتقرّب لرقمين معنويين ← 15.",
+      whyRightEn: "Step 1 — Add: 6.167 + 68 = 74.167. Since 68 is given to the ones place, keep 74.167 as guard digits during the calculation; the rounded sum is 74 (2 s.f.). Step 2 — Divide: 74.167 / 5.10 = 14.54. Step 3 — The final result has 2 s.f. (from 74), so 14.54 rounds to 15.",
+      whyRightAr: "١) نجمع: 6.167 + 68 = 74.167. بما إن 68 لحد الآحاد، نحتفظ بـ74.167 كأرقام حارسة أثناء الحساب، لكن مجموعنا المقرّب هو 74 (رقمين معنويين). ٢) نقسم: 74.167 ÷ 5.10 = 14.54. ٣) الناتج برقمين معنويين، فـ14.54 تتقرّب إلى 15.",
       whyWrong: [
         "14.5 has 3 s.f., forgetting that 68 limited the numerator to 2 s.f.! (نسي إن البسط رقمين معنويين بس)",
         null,
         "14.54 keeps 4 s.f., far too precise. (زيادة في الأرقام)",
-        "16 rounded 14.54 incorrectly. (غلطة تقريب)"
+        "14.54 rounds to 15, not 16. (14.54 تتقرّب لـ 15 مش 16)"
       ]
     },
     {
