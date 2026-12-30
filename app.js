@@ -399,9 +399,19 @@
 
     explanationText(str) {
       const value = String(str ?? "");
-      return /[\u0590-\u08FF]/u.test(value)
-        ? `<span class="ar-block" dir="rtl">${this.mixed(value)}</span>`
-        : `<span class="en-block" dir="ltr">${this.ltr(value)}</span>`;
+      const hasArabic = /[\u0590-\u08FF]/u.test(value);
+      const arabicGloss = value.match(/^(.*?)\s*\(([^()]*[\u0590-\u08FF][^()]*)\)\s*$/u);
+      if (document.body.classList.contains("hide-ar")) {
+        const english = arabicGloss ? arabicGloss[1].trim() : value;
+        return `<div class="en-block" dir="ltr">${this.ltr(english)}</div>`;
+      }
+      if (arabicGloss) {
+        const arabicFirst = `${arabicGloss[2].trim()} — ${arabicGloss[1].trim()}`;
+        return `<div class="ar-block" dir="rtl">${this.mixed(arabicFirst)}</div>`;
+      }
+      return hasArabic
+        ? `<div class="ar-block" dir="rtl">${this.mixed(value)}</div>`
+        : `<div class="en-block" dir="ltr">${this.ltr(value)}</div>`;
     },
 
     lessonBlocks(html) {
@@ -427,7 +437,7 @@
           return `
             <div class="wrong-reason-item">
               <strong class="en" dir="ltr">❌ ${LETTERS[idx]} (${this.ltr(opt)}):</strong>${pickedMark}
-              <span style="display:block;margin-top:2px;">${this.explanationText(reason)}</span>
+              <div style="margin-top:2px;">${this.explanationText(reason)}</div>
             </div>`;
         })
         .join("");
@@ -446,7 +456,7 @@
             <div style="font-weight:800;color:#15803d;margin-bottom:4px;">
               ✅ <span class="ar">ليه الإجابة (${correctLetter}) صح؟</span><span class="en-only-label en">Why (${correctLetter}) is Correct:</span>
             </div>
-            <div class="en-block" style="margin-bottom:4px;">${this.ltr(q.whyRightEn)}</div>
+            <div class="en-block explanation-en-text" dir="ltr" style="margin-bottom:4px;">${this.ltr(q.whyRightEn)}</div>
             <div class="ar-block" style="color:#065f46;font-size:0.88rem;">${this.mixed(q.whyRightAr)}</div>
           </div>
 

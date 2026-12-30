@@ -1505,6 +1505,23 @@ body.hide-ar #chapterContainer p.switchable-en {
 .quiz-opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
 
 /* Full Option-by-Option Explanation Box */
+.explanation-en-text {
+  display: none;
+}
+
+body.hide-ar .explanation-en-text {
+  display: block;
+}
+
+body.hide-ar .explain-panel .ar,
+body.hide-ar .explain-panel .ar-block {
+  display: none;
+}
+
+body.hide-ar .explain-panel .en-only-label {
+  display: inline;
+}
+
 .explain-panel {
   margin-top: 16px;
   border-radius: 15px;
