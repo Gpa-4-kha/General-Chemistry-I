@@ -1198,7 +1198,7 @@ window.CHEM_DATA.zumdahlChapters.z_ch2 = {
       topicId: "ch2-mole",
       dif: "Easy",
       ref: "2.8",
-      context: "Note: In the attached selected pages PDF, the page break after Q51 jumped to Q66, cutting off Q51's printed key. Verified exact IUPAC/Zumdahl answer below.",
+      context: "⚠️ تنبيه تصحيح: مفتاح الملف المرفق كاتب C (monolithium chloride)، لكن الاسم الصحيح للمركب الأيوني LiCl هو D (lithium chloride). أيون الليثيوم شحنته ثابتة، لذلك لا نستخدم بادئة mono ولا رقماً رومانياً.",
       questionEn: "The correct name for LiCl is:",
       options: [
         "lithium monochloride",

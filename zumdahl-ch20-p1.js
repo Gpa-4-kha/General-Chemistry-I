@@ -142,11 +142,11 @@ window.CHEM_DATA.zumdahlChapters.z_ch20 = {
     },
     {
       id: "z20-9", zNum: 9, chapterId: "ch5", topicId: "ch5-g12", dif: "Moderate", ref: "20.1",
-      context: "⚠️ Verified Errata Note: Zumdahl Ch. 20 Q9's printed key mistakenly lists C (Al), forgetting the famous Group 2A/3A exception tested in Ch. 7! Actual IE₁ values (kJ/mol): Mg = 738 > Ca = 590 > Al = 578 > Na = 496 > K = 419. Below is the verified scientific answer.",
+      context: "⚠️ تنبيه تصحيح: مفتاح Zumdahl المطبوع كاتب C (Al)، لكنه تجاهل استثناء المجموعتين 2A و3A. قيم طاقة التأين الأولى (kJ/mol): Mg = 738 > Ca = 590 > Al = 578 > Na = 496 > K = 419؛ لذلك الإجابة العلمية الصحيحة Mg (B).",
       questionEn: "Choose the metal with the LARGEST first ionization energy (IE₁):",
       options: ["Na", "Mg", "Al", "K", "Ca"],
       correctIndex: 1,
-      whyRightEn: "By experimental IE₁ values: Mg (738 kJ/mol, filled 3s²) > Ca (590) > Al (578, loses higher-energy shielded 3p¹!) > Na (496) > K (419). Thus Mg has the largest IE₁! (Note: Zumdahl's Ch. 20 key misprinted C by ignoring the Mg > Al exception.)",
+      whyRightEn: "By experimental IE₁ values: Mg (738 kJ/mol, filled 3s²) > Ca (590) > Al (578, loses higher-energy shielded 3p¹!) > Na (496) > K (419). Thus Mg has the largest IE₁!",
       whyRightAr: "علمياً وبقيم الجدول: الماغنسيوم Mg (738 kJ/mol) هو الأعلى لأن 3s² ممتلئ، بينما الألومنيوم Al (578 kJ/mol) أقل منه بسبب استثناء 2A/3A! (تنبيه: مفتاح Zumdahl في شابتر 20 طبعها C بالغلط وتجاهل الاستثناء اللي اختبره بنفسه في شابتر 7).",
       whyWrong: [
         "Na (496 kJ/mol) is to the left of Mg in Period 3 → lower IE₁. (أقل من Mg)",

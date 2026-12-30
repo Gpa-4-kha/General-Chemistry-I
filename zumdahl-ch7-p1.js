@@ -777,7 +777,7 @@ window.CHEM_DATA.zumdahlChapters.z_ch7 = {
       topicId: "ch3-quantum",
       dif: "Easy",
       ref: "7.6",
-      context: "⚠️ Verified Errata Note: Zumdahl's printed key mistakenly lists C (size), directly contradicting Zumdahl Q124 ('The principal quantum number is related to the size and energy of the orbital'). Scientifically, n determines energy AND size, while l determines SHAPE (D).",
+      context: "⚠️ تنبيه تصحيح: مفتاح Zumdahl المطبوع كاتب C (الحجم)، وده يتعارض مع سؤال 124 في نفس الكتاب اللي بيربط العدد الكمي الرئيسي n بحجم الأوربيتال وطاقته. علمياً، n بيحدد الطاقة والحجم، بينما l بيحدد الشكل؛ لذلك الإجابة الصحيحة D.",
       questionEn: "Which of the following is NOT determined by the principal quantum number, n, of the electron in a hydrogen atom?",
       options: [
         "The energy of the electron.",

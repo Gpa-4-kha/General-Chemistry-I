@@ -836,10 +836,16 @@ window.CHEM_DATA.commonMistakesPage = {
       arNote: "تعارض مطبعي في مفتاح إجابات Zumdahl؛ لو المعطى 30 نيوترون يفضل 30."
     },
     {
-      file: "Zumdahl Ch.7 Q37",
-      printed: "Answer key lists (C) size instead of (D) shape for what n does NOT determine",
-      correct: "Principal quantum number n determines energy AND SIZE; orbital SHAPE is determined by l (answer D).",
+      file: "ملف Zumdahl، الشابتر 7، سؤال 37",
+      printed: "مفتاح الإجابات يحدد (C) الحجم بدلًا من (D) الشكل لما لا يحدده n.",
+      correct: "العدد الكمي الرئيسي n يحدد الطاقة والحجم، بينما يحدد l شكل الأوربيتال؛ لذا الإجابة D.",
       arNote: "العدد الكمي n بيحدد الحجم والطاقة، واللي بيحدد الشكل هو l (إجابة D هي الصحيحة علمياً)."
+    },
+    {
+      file: "ملف Zumdahl، الشابتر 2، سؤال 51",
+      printed: "مفتاح الملف يحدد C (monolithium chloride) لاسم LiCl.",
+      correct: "الإجابة D (lithium chloride)؛ لأن LiCl مركب أيوني، فلا نستخدم بادئة mono أو رقمًا رومانيًا مع Li⁺.",
+      arNote: "مفتاح الملف كاتب C، لكن التسمية الصحيحة للمركب الأيوني LiCl هي lithium chloride (D) من غير بادئة mono ولا رقم روماني."
     }
   ]
 };

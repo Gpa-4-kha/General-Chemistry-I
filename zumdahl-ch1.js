@@ -756,11 +756,11 @@ window.CHEM_DATA.zumdahlChapters.z_ch1 = {
       topicId: "ch1-sigfigs",
       dif: "Easy",
       ref: "1.5",
-      context: "⚠️ Scientific Verification Note: Zumdahl's printed key erroneously lists B (2), confusing '2 decimal places' with '2 significant figures'. Below is the verified exact scientific answer.",
+      context: "⚠️ تنبيه تصحيح: مفتاح إجابات Zumdahl المطبوع كاتب الاختيار B (2)، وده خلط بين منزلتين عشريتين ورقمين معنويين. الإجابة العلمية الصحيحة هي A (رقم معنوي واحد).",
       questionEn: "How many significant figures should be reported for the difference between 18.6172 mL and 18.57 mL?",
       options: ["1", "2", "3", "4", "6"],
       correctIndex: 0,
-      whyRightEn: "18.6172 (4 d.p.) − 18.57 (2 d.p.) = 0.0472 mL. Rounding to 2 decimal places gives 0.05 mL, which has ONLY 1 significant figure (leading zeros 0.0 do not count)! (Note: Printed Zumdahl key mistakenly says B = 2.)",
+      whyRightEn: "18.6172 (4 d.p.) − 18.57 (2 d.p.) = 0.0472 mL. Rounding to 2 decimal places gives 0.05 mL, which has ONLY 1 significant figure (leading zeros 0.0 do not count)!",
       whyRightAr: "18.6172 − 18.57 = 0.0472 mL. بالتقريب لأقل خانات عشرية (خانتين) الناتج 0.05 mL وده فيه رقم معنوي واحد (1) بس! (تنبيه: مفتاح Zumdahl فيه غلطة مطبعية كاتب 2 عشان اتلخبط بين خانتين عشريتين ورقمين معنويين).",
       whyWrong: [
         null,
