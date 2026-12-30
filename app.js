@@ -15,6 +15,91 @@
   const ZUMDAHL_ORDER = ["z_ch1", "z_ch2", "z_ch3", "z_ch7", "z_ch8", "z_ch9", "z_ch20"];
   const LETTERS = ["A", "B", "C", "D", "E"];
 
+  const CHAPTER_PROBLEM_AR = {
+    ch1: [
+      { question: "احسب 5.1234 + (0.033 ÷ 1.650)، واكتب الناتج بعدد الأرقام المعنوية الصحيح.", steps: [
+        "نبدأ بالقسمة لأنها داخل الأقواس: 0.033 ÷ 1.650 = 0.020. الناتج هنا دقته رقمين معنويين.",
+        "في القسمة نلتزم بأقل عدد من الأرقام المعنوية؛ لذلك 0.020 دقيق حتى خانة الألف، أي 3 منازل عشرية.",
+        "دلوقتي نجمع: 5.1234 + 0.020 = 5.1434. في الجمع نلتزم بأقل عدد من المنازل العشرية، وهو 3.",
+        "نقرّب إلى 3 منازل عشرية: 5.1434 تصبح 5.143."
+      ] },
+      { question: "حوّل طول موجي مقداره 655 nm إلى سنتيمتر (cm).", steps: [
+        "الأول نحوّل من نانومتر إلى المتر: 655 nm × (10⁻⁹ m / 1 nm) = 6.55 × 10⁻⁷ m.",
+        "بعدها نحوّل من متر إلى سنتيمتر: (6.55 × 10⁻⁷ m) × (10² cm / 1 m) = 6.55 × 10⁻⁵ cm.",
+        "نراجع الأرقام المعنوية: 655 فيها 3 أرقام معنوية، فالإجابة 6.55 × 10⁻⁵ cm."
+      ] },
+      { question: "حوّل 44.7 m³ إلى mm³.", steps: [
+        "نكتب علاقة الوحدات العادية الأول: 1 m = 10³ mm.",
+        "عشان الوحدة مكعبة، نكعّب الطرفين: 1 m³ = (10³ mm)³ = 10⁹ mm³.",
+        "نضرب في عامل التحويل: 44.7 m³ × (10⁹ mm³ / 1 m³) = 44.7 × 10⁹ mm³ = 4.47 × 10¹⁰ mm³."
+      ] }
+    ],
+    ch2: [
+      { question: "البروم كتلته الذرية المتوسطة 79.904 u. لو نسبة ⁷⁹Br هي 50.69%، احسب كتلة النظير ⁸¹Br.", steps: [
+        "نطلع نسبة النظير التاني: 100% − 50.69% = 49.31%، وبالعدد العشري f₂ = 0.4931.",
+        "نكتب المتوسط الوزني: 79.904 = (0.5069)(78.9183) + (0.4931)(M₂).",
+        "نحسب الجزء المعروف: (0.5069)(78.9183) = 40.0037.",
+        "نعزل كتلة النظير المجهول: M₂ = (79.904 − 40.0037) / 0.4931 = 80.917 u."
+      ] },
+      { question: "يتفاعل 5.00 g من H₂ مع 32.0 g من O₂. حدّد المتفاعل المحدد، وكتلة الماء الناتجة، وكتلة H₂ الفائضة.", steps: [
+        "نحوّل الكتل إلى مولات: n(H₂) = 5.00 / 2.016 = 2.480 mol، و n(O₂) = 32.0 / 32.00 = 1.000 mol.",
+        "نقسم مولات كل متفاعل على معامله: H₂ → 2.480 / 2 = 1.240، و O₂ → 1.000 / 1 = 1.000. الأصغر هو O₂، إذن هو المحدِّد.",
+        "نحسب الماء من O₂ المحدِّد: 1.000 mol O₂ × (2 mol H₂O / 1 mol O₂) × 18.02 g/mol = 36.0 g H₂O.",
+        "نحسب H₂ المستهلك ثم الفائض: 2 × 1.000 = 2.000 mol؛ الفائض = 2.480 − 2.000 = 0.480 mol × 2.016 g/mol ≈ 0.97 g."
+      ] },
+      { question: "مركّب يحتوي على 24.2% كربون و4.0% هيدروجين، وكتلته المولية 150 g/mol. أوجد الصيغة الأولية والجزيئية.", steps: [
+        "نحسب نسبة الكلور: 100 − 24.2 − 4.0 = 71.8%. نفترض عينة كتلتها 100 g عشان النسب تبقى جرامات.",
+        "نحوّل كل كتلة إلى مولات: C = 24.2/12.01 = 2.015؛ H = 4.0/1.008 = 3.97؛ Cl = 71.8/35.45 = 2.025.",
+        "نقسم على أصغر عدد، 2.015: النسب تقريباً C = 1 و H = 2 و Cl = 1؛ إذن الصيغة الأولية CH₂Cl وكتلتها 49.48 g/mol.",
+        "نقارن بالكتلة المولية: n = 150 / 49.48 = 3.03 ≈ 3. نضرب الأرقام في 3، فالصيغة الجزيئية C₃H₆Cl₃."
+      ] }
+    ],
+    ch3: [
+      { question: "ضوء طوله الموجي 450 nm. احسب تردده وطاقة الفوتون الواحد.", steps: [
+        "نحوّل الطول الموجي إلى متر: λ = 450 nm × (10⁻⁹ m / 1 nm) = 4.50 × 10⁻⁷ m.",
+        "نستخدم ν = c / λ: (2.998 × 10⁸ m/s) / (4.50 × 10⁻⁷ m) = 6.66 × 10¹⁴ s⁻¹.",
+        "نحسب الطاقة من E = hν: (6.626 × 10⁻³⁴ J·s)(6.662 × 10¹⁴ s⁻¹) = 4.41 × 10⁻¹⁹ J."
+      ] },
+      { question: "إلكترون في ذرة هيدروجين يهبط من n = 4 إلى n = 2. احسب تغيّر الطاقة والطول الموجي للضوء الناتج.", steps: [
+        "نعوّض في معادلة فرق الطاقة: ΔE = 2.18 × 10⁻¹⁸ (1/4² − 1/2²) = −4.09 × 10⁻¹⁹ J.",
+        "الإشارة سالبة معناها الإلكترون فقد طاقة وهو نازل من n = 4 إلى n = 2؛ إذن العملية انبعاث.",
+        "نحسب الطول الموجي بالمقدار الموجب للطاقة: λ = hc / |ΔE| = 4.86 × 10⁻⁷ m = 486 nm."
+      ] },
+      { question: "احسب طول موجة دي برولي لجسيم كتلته 1.673 × 10⁻²⁷ kg وسرعته 2.90 × 10⁸ m/s، ثم حوّله إلى nm.", steps: [
+        "نتأكد من الوحدات قبل التعويض: الكتلة بالكيلوجرام والسرعة بالمتر لكل ثانية، فالوحدات مناسبة.",
+        "نستخدم λ = h / (mv): (6.626 × 10⁻³⁴) / [(1.673 × 10⁻²⁷)(2.90 × 10⁸)] = 1.366 × 10⁻¹⁵ m.",
+        "نحوّل المتر إلى نانومتر بضرب في 10⁹: 1.366 × 10⁻¹⁵ m × 10⁹ nm/m = 1.37 × 10⁻⁶ nm."
+      ] }
+    ],
+    ch4: [
+      { question: "باستخدام دورة بورن-هابر وبيانات تكوين NaCl، احسب طاقة الشبكة البلورية U.", steps: [
+        "نكتب قانون هس للدورة: ΔH_f(NaCl) = ΔH_sub + ½BE(Cl₂) + IE₁ + EA + U.",
+        "نجمع القيم المعروفة: +108 + 122 + 496 − 349 = +377 kJ/mol.",
+        "نعوّض بقيمة ΔH_f ونحل للمجهول: −411 = +377 + U؛ إذن U = −788 kJ/mol، ومقدارها 788 kJ/mol."
+      ] },
+      { question: "احسب ΔH° للتفاعل من طاقات الروابط المعطاة.", steps: [
+        "نكتب شكل المتفاعلات والنواتج عشان نعرف الروابط اللي هتتكسر واللي هتتكوّن: H−C≡N + 2 H−H → H₃C−NH₂.",
+        "نجمع طاقات الروابط المكسورة: 1(C−H) + 1(C≡N) + 2(H−H) = 413 + 891 + 2(432) = 2168 kJ.",
+        "نجمع طاقات الروابط المتكوّنة: 3(C−H) + 1(C−N) + 2(N−H) = 3(413) + 305 + 2(391) = 2326 kJ.",
+        "نطرح طاقة الروابط المتكوّنة من المكسورة: ΔH° = 2168 − 2326 = −158 kJ."
+      ] },
+      { question: "للجزيء ClF₃، حدّد الشكل الهندسي والتهجين وهل الجزيء قطبي.", steps: [
+        "نحسب إلكترونات التكافؤ: 7(Cl) + 3(7)(F) = 28 e⁻.",
+        "نوزّع الإلكترونات: 3 روابط Cl−F تستهلك 6 e⁻، وثمانيات الفلور تستهلك 18 e⁻؛ يتبقى 4 e⁻ كزوجين منفردين على Cl.",
+        "نعدّ مناطق الإلكترونات: 3 ذرات مرتبطة + زوجان منفردان = 5 مناطق؛ الرمز AX₃E₂، وهندسة الإلكترونات ثنائية الهرم ثلاثي القاعدة والتهجين dsp³ (sp³d).",
+        "الزوجان المنفردان في الموضعين الاستوائيين؛ شكل الجزيء T وغير متماثل، لذلك ClF₃ قطبي."
+      ] }
+    ],
+    ch5: [
+      { question: "يتفاعل 171.5 g من CH₄ مع 171.5 g من H₂O عند 945 °C و11.0 atm. احسب حجم H₂ الناتج.", steps: [
+        "نحوّل الكتل إلى مولات: n(CH₄) = 171.5 / 16.04 = 10.69 mol؛ و n(H₂O) = 171.5 / 18.02 = 9.52 mol. النسبة 1:1، فالماء هو المحدِّد.",
+        "من المعادلة، كل 1 mol من H₂O المحدِّد ينتج 3 mol من H₂: n(H₂) = 3 × 9.52 = 28.56 mol.",
+        "نحوّل الحرارة إلى كلفن: T = 945 + 273 = 1218 K.",
+        "نستخدم قانون الغاز المثالي: V = nRT/P = (28.56)(0.08206)(1218) / 11.0 = 259 L."
+      ] }
+    ]
+  };
+
   /* =========================================================
      1. WEB AUDIO SOUND ENGINE (Unlocked after "Start" click)
      ========================================================= */
@@ -298,7 +383,22 @@
     },
 
     mixed(str) {
-      return this.esc(str).replace(/[A-Za-z0-9][A-Za-z0-9 _.,+−\-*/=<>≤≥≈×÷%()\[\]{}|^₂₃₄₅₆₇₈₉₀₁⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻→⇌°μΩÅ]+/g, (run) => `<bdi dir="ltr">${run}</bdi>`);
+      return this.esc(str).replace(/(?:\(|\[)?[A-Za-z0-9][A-Za-z0-9 _.,+−\-*/=<>≤≥≈×÷%()\[\]{}|^₂₃₄₅₆₇₈₉₀₁⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻→⇌°μΩÅ]+/g, (run) => {
+        const content = run.replace(/\s+$/u, "");
+        return `<bdi dir="ltr">${content}</bdi>${run.slice(content.length)}`;
+      });
+    },
+
+    lessonBlocks(html) {
+      const parts = String(html || "").split(/<br\s*\/?\s*>/i).map((part) => part.trim()).filter(Boolean);
+      return parts.map((part, index) => {
+        const isBullet = /^(?:•|–|\d+[.)])\s*/.test(part);
+        const content = part.replace(/^(?:•|–|\d+[.)])\s*/, "");
+        return `<article class="lesson-step-card ${index === 0 ? "is-intro" : ""} ${isBullet ? "has-marker" : ""}">
+          <span class="lesson-step-index">${String(index + 1).padStart(2, "0")}</span>
+          <div class="lesson-step-copy ar-block">${content}</div>
+        </article>`;
+      }).join("");
     },
 
     renderOptionExplanation(q, userIdx) {
@@ -308,7 +408,7 @@
         .map((opt, idx) => {
           if (idx === q.correctIndex) return "";
           const reason = (q.whyWrong && q.whyWrong[idx]) || "Incorrect option.";
-          const pickedMark = idx === userIdx ? " <strong style='color:#dc2626;'>(اختيارك)</strong>" : "";
+          const pickedMark = idx === userIdx ? " <strong style='color:#dc2626;'><span class='ar'>(اختيارك)</span><span class='en-only-label en'>(Your choice)</span></strong>" : "";
           return `
             <div class="wrong-reason-item">
               <strong class="en" dir="ltr">❌ ${LETTERS[idx]} (${this.ltr(opt)}):</strong>${pickedMark}
@@ -500,7 +600,6 @@
 
     bindGlobalEvents() {
       const startAudio = document.getElementById("startWithAudioBtn");
-      const startMuted = document.getElementById("startMutedBtn");
       const overlay = document.getElementById("startOverlay");
 
       const dismissOverlay = (enableSound) => {
@@ -512,7 +611,6 @@
       };
 
       if (startAudio) startAudio.addEventListener("click", () => dismissOverlay(true));
-      if (startMuted) startMuted.addEventListener("click", () => dismissOverlay(false));
 
       const brandBtn = document.getElementById("brandHomeBtn");
       if (brandBtn) {
@@ -532,6 +630,7 @@
           const txt = document.getElementById("toggleArText");
           if (txt) txt.textContent = hidden ? "إظهار العربي" : "إخفاء العربي";
           toggleAr.classList.toggle("active", hidden);
+          this.applyChapterLanguageMode(hidden);
           UI.toast(hidden ? "🌐 English Exam Mode ON (العربي مخفي)" : "🌐 تم إظهار الشرح العربي");
         });
       }
@@ -930,11 +1029,12 @@
         <div class="chapter-hero" style="--ch-color:${ch.color};">
           <div class="chapter-hero-top">
             <span class="gpa-pill">${ch.icon} ${ch.number === 5 ? "Zumdahl Ch. 20 Extras" : "Chapter " + ch.number} • ⭐ By Gpa 4</span>
-            <span class="hero-exam-date">${chPct !== null ? `مستواك الحالي: ${chPct}%` : "لم يُختبر بعد"}</span>
+            <span class="hero-exam-date"><span class="ar">${chPct !== null ? `مستواك الحالي: ${chPct}%` : "لم يُختبر بعد"}</span><span class="en-only-label en">${chPct !== null ? `Your progress: ${chPct}%` : "Not tested yet"}</span></span>
           </div>
           <h2 class="en-block">${UI.esc(ch.titleEn)}</h2>
-          <div class="ar-block" style="font-size:1.05rem;font-weight:700;color:#fde68a;margin-bottom:6px;">${UI.esc(ch.titleAr)}</div>
-          <p class="ar" style="font-size:0.9rem;color:#e2e8f0;">${UI.esc(ch.subtitleAr)}</p>
+          <div class="switchable-ar ar-block" style="font-size:1.05rem;font-weight:700;color:#fde68a;margin-bottom:6px;">${UI.esc(ch.titleAr)}</div>
+          <p class="switchable-ar ar" style="font-size:0.9rem;color:#e2e8f0;">${UI.esc(ch.subtitleAr)}</p>
+          <p class="switchable-en en" style="font-size:0.9rem;color:#e2e8f0;">${UI.esc(ch.subtitleEn)}</p>
         </div>
 
         <div class="chapter-tabs" style="--ch-color:${ch.color};">
@@ -955,6 +1055,24 @@
       else if (activeTab === "problems") this.renderChapterProblems(ch, body);
       else if (activeTab === "mistakes") this.renderChapterMistakes(ch, body);
       else if (activeTab === "quiz") this.renderChapterQuiz(ch, body);
+      this.applyChapterLanguageMode(document.body.classList.contains("hide-ar"));
+    },
+
+    applyChapterLanguageMode(enabled) {
+      const chapter = document.getElementById("chapterContainer");
+      if (!chapter) return;
+
+      chapter.querySelectorAll("details").forEach((details) => {
+        if (enabled) {
+          if (!details.open) {
+            details.dataset.openedByEnglishMode = "true";
+            details.open = true;
+          }
+        } else if (details.dataset.openedByEnglishMode === "true") {
+          details.open = false;
+          delete details.dataset.openedByEnglishMode;
+        }
+      });
     },
 
     switchChapterTab(chId, tabId) {
@@ -966,16 +1084,11 @@
 
     renderChapterScratch(ch, body) {
       const objHtml = `
-        <div class="card">
-          <h3 class="ar" style="margin-bottom:8px;color:${ch.color};">🎯 أهداف الشابتر (بعد ما تخلصه هتعرف تعمل إيه؟)</h3>
-          <h3 class="en-only-label en" dir="ltr" style="margin-bottom:8px;color:${ch.color};">🎯 Learning Objectives</h3>
-          <ul style="padding-right:20px;margin-bottom:8px;" class="ar">
-            ${ch.objectivesAr.map((o) => `<li>${UI.esc(o)}</li>`).join("")}
-          </ul>
-          <ul style="padding-left:20px;color:var(--text-muted);font-size:0.88rem;" class="en-block">
-            ${ch.objectivesEn.map((o) => `<li>${UI.esc(o)}</li>`).join("")}
-          </ul>
-        </div>`;
+        <section class="chapter-detail-section chapter-objectives" style="--chapter-accent:${ch.color};">
+          <div class="chapter-section-heading"><span>🎯</span><div><span class="chapter-section-kicker ar-block">هدفنا واضح</span><span class="chapter-section-kicker en-only-label en">Learning goals</span><h4 class="ar-block">بعد الشابتر ده هتعرف تعمل إيه؟</h4><h4 class="en-only-label en">What you will learn</h4></div></div>
+          <div class="chapter-objective-grid">${ch.objectivesAr.map((o, idx) => `<article class="chapter-objective-card"><span>${String(idx + 1).padStart(2, "0")}</span><div class="switchable-ar ar-block">${UI.mixed(o)}</div></article>`).join("")}</div>
+          <details class="objective-english"><summary><span class="ar-block">أهداف الشابتر بصياغة الكتاب</span><span class="en-only-label en">Chapter objectives</span></summary><ul>${ch.objectivesEn.map((o) => `<li>${UI.ltr(o)}</li>`).join("")}</ul></details>
+        </section>`;
 
       const lessonsHtml = ch.lessons.map((l) => `
         <article class="lesson-card" id="lesson-${l.id}">
@@ -987,40 +1100,50 @@
             <span class="source-tag">${UI.esc(l.source)}</span>
           </div>
 
-          <div class="ar-box">
-            <strong>💡 الشرح بالمصري من الصفر:</strong><br/>${l.arExplanation}
-          </div>
-
-          ${l.definitions.map((d) => `
-            <div class="def-box">
-              <strong>${UI.esc(d.term)}:</strong> ${UI.esc(d.text)}
+          <section class="lesson-explainer" aria-label="شرح الدرس خطوة بخطوة">
+            <div class="lesson-explainer-heading">
+              <span class="lesson-heading-icon">🧠</span>
+              <div><span class="lesson-kicker ar-block">بالهداوة خطوة خطوة</span><span class="lesson-kicker en-only-label en">Step by step</span><h4 class="ar-block">نفهم الفكرة الأول</h4><h4 class="en-only-label en">Understand the idea</h4></div>
+              <span class="lesson-reading-time ar-block">${l.arExplanation.split(/<br\s*\/?\s*>/i).length} أفكار صغيرة</span>
             </div>
-          `).join("")}
+            <div class="lesson-step-list">${UI.lessonBlocks(l.arExplanation)}</div>
+          </section>
+
+          ${l.definitions?.length ? `
+            <section class="chapter-detail-section">
+              <div class="chapter-section-heading"><span>📎</span><div><span class="chapter-section-kicker ar-block">كلمات ومعاني مهمة</span><span class="chapter-section-kicker en-only-label en">Key terms</span><h4 class="ar-block">قاموس الدرس الصغير</h4><h4 class="en-only-label en">Lesson glossary</h4></div></div>
+              <div class="definition-card-grid">${l.definitions.map((d) => `
+                <article class="definition-card"><strong>${UI.ltr(d.term)}</strong><details><summary><span class="ar-block">شرح المصطلح في الكتاب</span><span class="en-only-label en">Term definition</span></summary><div>${UI.ltr(d.text)}</div></details></article>
+              `).join("")}</div>
+            </section>` : ""}
 
           ${l.table ? `
-            <div class="chem-table-wrap">
+            <section class="chapter-detail-section lesson-table-section">
+              <div class="chapter-section-heading"><span>🧩</span><div><span class="chapter-section-kicker ar-block">بصّة سريعة</span><span class="chapter-section-kicker en-only-label en">Quick view</span><h4 class="ar-block">نرتّب المعلومات في جدول</h4><h4 class="en-only-label en">Information at a glance</h4></div></div>
+              <div class="chem-table-wrap">
               <table class="chem-table en-block">
                 <thead><tr>${l.table.headers.map((h) => `<th>${UI.esc(h)}</th>`).join("")}</tr></thead>
                 <tbody>
                   ${l.table.rows.map((r) => `<tr>${r.map((c) => `<td>${UI.esc(c)}</td>`).join("")}</tr>`).join("")}
                 </tbody>
               </table>
-            </div>
+              </div>
+            </section>
           ` : ""}
 
           ${l.examTip ? `
-            <div class="tip-box">
-              <strong>★ Exam Tip / تريكة امتحان:</strong>
+              <div class="tip-box">
+              <strong><span class="ar-block">★ تريكة الامتحان:</span><span class="en-only-label en">★ Exam tip:</span></strong>
               <div class="en-block" style="margin-top:4px;">${UI.esc(l.examTip.en)}</div>
-              <div class="ar-block" style="margin-top:4px;">${UI.esc(l.examTip.ar)}</div>
+              <div class="switchable-ar ar-block" style="margin-top:4px;">${UI.esc(l.examTip.ar)}</div>
             </div>
           ` : ""}
 
           ${l.warning ? `
             <div class="warn-box">
-              <strong>⚠️ Warning / احذر الغلطة دي:</strong>
+              <strong><span class="ar-block">⚠️ خلي بالك من الغلطة دي:</span><span class="en-only-label en">⚠️ Watch for this mistake:</span></strong>
               <div class="en-block" style="margin-top:4px;">${UI.esc(l.warning.en)}</div>
-              <div class="ar-block" style="margin-top:4px;">${UI.esc(l.warning.ar)}</div>
+              <div class="switchable-ar ar-block" style="margin-top:4px;">${UI.esc(l.warning.ar)}</div>
             </div>
           ` : ""}
         </article>
@@ -1052,31 +1175,38 @@
 
     renderChapterSummary(ch, body) {
       body.innerHTML = `
-        <div class="card">
-          <h3 class="ar" style="color:${ch.color};margin-bottom:12px;">⚡ خلاصة المراجعة السريعة (للّي مذاكر وبيلم المنهج)</h3>
-          <h3 class="en-only-label en" dir="ltr" style="color:${ch.color};margin-bottom:12px;">⚡ High-Yield Revision Sheet</h3>
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            ${ch.quickSummary.map((item, idx) => `
-              <div class="def-box" style="margin:0;">
-                <div><strong>${idx + 1}.</strong> ${UI.esc(item.en)}</div>
-                <div class="ar-block" style="color:#0c4a6e;margin-top:4px;font-size:0.88rem;">${UI.esc(item.ar)}</div>
-              </div>
-            `).join("")}
+        <div class="chapter-summary-page" style="--chapter-accent:${ch.color};">
+          <section class="summary-hero">
+            <div class="summary-hero-copy"><span class="summary-eyebrow ar-block">مراجعة سريعة قبل الامتحان</span><span class="summary-eyebrow en-only-label en">Exam review</span>
+              <h3 class="ar-block">خلّي كل فكرة في مكانها</h3><h3 class="en-only-label en">Keep each idea clear</h3>
+              <p class="ar-block">اقرأ الخلاصة بالمصري الأول. المعادلة أو صياغة الكتاب تحتها عشان تربط المعنى بالسؤال.</p><p class="en-only-label en">Review each key point, then open the matching formula or textbook wording when you need it.</p>
+            </div><div class="summary-hero-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="summary-hero-symbol">${ch.icon}</span><span class="orbit-dot"></span></div>
+          </section>
+          <div class="summary-section-title"><div><span class="chapter-section-kicker ar-block">أهم الأفكار — واحدة واحدة</span><span class="chapter-section-kicker en-only-label en">Key ideas, one at a time</span><h3 class="ar-block">كروت ليلة الامتحان</h3><h3 class="en-only-label en">Exam review cards</h3></div><span class="summary-count"><span class="ar-block">${ch.quickSummary.length} نقاط</span><span class="en-only-label en">${ch.quickSummary.length} points</span></span></div>
+          <div class="summary-card-grid">
+            ${ch.quickSummary.map((item, idx) => {
+              const summaryArabic = ch.id === "ch1" && idx === 1
+                ? '<span style="display:block;">النقي: عنصر (نوع ذرات واحد حتى لو <bdi dir="ltr">H₂</bdi>)</span><span style="display:block;">أو مركب (<bdi dir="ltr">NaCl</bdi>).</span><span style="display:block;">المخلوط: متجانس (هواء، سبيكة <bdi dir="ltr">Brass</bdi>) أو غير متجانس.</span>'
+                : UI.mixed(item.ar);
+              return `
+              <article class="summary-card" style="--card-index:${idx};">
+                <div class="summary-card-top"><span class="summary-number">${String(idx + 1).padStart(2, "0")}</span><span class="summary-card-tag ar-block">${idx === 0 ? "الفكرة الأساسية" : idx === ch.quickSummary.length - 1 ? "فخ امتحان" : "ثبّت المعلومة"}</span><span class="summary-card-tag en-only-label en">${idx === 0 ? "Core idea" : idx === ch.quickSummary.length - 1 ? "Exam trap" : "Remember this"}</span></div>
+                <p class="summary-ar switchable-ar ar-block">${summaryArabic}</p>
+                <details class="summary-english"><summary><span class="ar-block">المعادلة / صياغة الكتاب</span><span class="en-only-label en">Formula / textbook wording</span></summary><div>${UI.ltr(item.en)}</div></details>
+              </article>
+            `;
+            }).join("")}
           </div>
         </div>
 
-        <div class="card">
-          <h3 class="ar" style="color:${ch.color};margin-bottom:12px;">⚖️ أهم المقارنات اللي بتيجي في الامتحان</h3>
-          <h3 class="en-only-label en" dir="ltr" style="color:${ch.color};margin-bottom:12px;">⚖️ Key Comparisons</h3>
-          <div class="chem-table-wrap">
-            <table class="chem-table en-block">
-              <thead><tr><th>Comparison</th><th>First Term</th><th>Second Term</th></tr></thead>
-              <tbody>
-                ${ch.comparisons.map((c) => `<tr><td><strong>${UI.esc(c.pair)}</strong></td><td>${UI.esc(c.first)}</td><td>${UI.esc(c.second)}</td></tr>`).join("")}
-              </tbody>
-            </table>
+        <section class="chapter-detail-section comparison-section">
+          <div class="chapter-section-heading"><span>⚖️</span><div><span class="chapter-section-kicker ar-block">المتشابهات اللي بتلخبط</span><span class="chapter-section-kicker en-only-label en">Easy-to-confuse ideas</span><h4 class="ar-block">فرّق بينهم بسرعة</h4><h4 class="en-only-label en">Compare them quickly</h4></div></div>
+          <div class="comparison-card-grid">
+            ${ch.comparisons.map((c) => `
+              <article class="comparison-card"><h5>${UI.ltr(c.pair)}</h5><details class="comparison-details"><summary><span class="ar-block">افتح المقارنة بصياغة الكتاب</span><span class="en-only-label en">Show textbook comparison</span></summary><div class="comparison-versus"><div><span class="ar-block">الأول</span><span class="en-only-label en">First</span><p>${UI.ltr(c.first)}</p></div><b>↔</b><div><span class="ar-block">التاني</span><span class="en-only-label en">Second</span><p>${UI.ltr(c.second)}</p></div></div></details></article>
+            `).join("")}
           </div>
-        </div>`;
+        </section>`;
     },
 
     renderChapterFormulas(ch, body) {
@@ -1084,13 +1214,12 @@
         <div class="formula-grid">
           ${ch.formulas.map((f) => `
             <div class="formula-card">
-              <div class="formula-eq">${UI.ltr(f.eq)}</div>
+              <div class="formula-eq"><span class="formula-caption ar-block">القانون في سطر</span><span class="formula-caption en-only-label en">Formula</span>${UI.ltr(f.eq)}</div>
               <div class="formula-body">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-                  <div class="formula-name en-block">${UI.esc(f.nameEn)}</div>
+                  <div class="formula-name"><span class="formula-name-ar switchable-ar ar-block">${UI.esc(f.nameAr)}</span><small class="formula-name-en en" dir="ltr">${UI.esc(f.nameEn)}</small></div>
                   <span class="source-tag">${UI.esc(f.source)}</span>
                 </div>
-                <div class="ar-block" style="font-size:0.88rem;color:${ch.color};font-weight:700;margin-bottom:8px;">${UI.esc(f.nameAr)}</div>
                 <ul class="symbols-list">
                   ${f.symbols.map((s) => `<li><strong>${UI.esc(s.sym)}</strong> — ${UI.esc(s.meaning)} <span style="color:#0f766e;font-weight:700;">[${UI.esc(s.unit)}]</span></li>`).join("")}
                 </ul>
@@ -1102,33 +1231,35 @@
     },
 
     renderChapterProblems(ch, body) {
-      body.innerHTML = ch.problems.map((p, idx) => `
-        <div class="problem-card">
-          <div class="lesson-header">
-            <div>
-              <h3 class="en-block">${UI.esc(p.typeEn)}</h3>
-              <div class="ar-block" style="font-weight:700;font-size:0.93rem;">${UI.esc(p.typeAr)}</div>
+      body.innerHTML = ch.problems.map((p, idx) => {
+        const guide = (CHAPTER_PROBLEM_AR[ch.id] || [])[idx] || {};
+        return `
+          <div class="problem-card">
+            <div class="lesson-header">
+              <div>
+                <h3 class="switchable-ar ar-block">${UI.esc(p.typeAr)}</h3>
+                <div class="en-block" style="font-size:0.78rem;color:var(--text-muted);">${UI.esc(p.typeEn)}</div>
+              </div>
+              <span class="source-tag">${UI.esc(p.source)}</span>
             </div>
-            <span class="source-tag">${UI.esc(p.source)}</span>
-          </div>
 
-          <div class="problem-spot">
-            <strong class="ar">🔎 إزاي تعرف نوع السؤال والمطلوب منك؟</strong>
-            <div class="ar-block" style="margin-top:3px;">${UI.esc(p.howToSpotAr)}</div>
-            <div class="en-block" style="margin-top:4px;font-size:0.85rem;color:#5b21b6;"><strong>Spot it:</strong> ${UI.esc(p.howToSpotEn)}</div>
-          </div>
+            <div class="problem-spot problem-spot-card">
+              <div class="problem-spot-title"><span>🔎</span><div><small class="ar-block">أول ما تشوف السؤال</small><small class="en-only-label en">When you first see the question</small><strong class="ar-block">إزاي تعرف إن دي مسألتنا؟</strong><strong class="en-only-label en">How to recognize this problem</strong></div></div>
+              <div class="switchable-ar ar-block problem-spot-ar">${UI.mixed(p.howToSpotAr)}</div>
+              <details class="problem-spot-en"><summary><span class="ar-block">لو عايز تشوفها بصياغة الكتاب</span><span class="en-only-label en">Textbook wording</span></summary><div>${UI.ltr(p.howToSpotEn)}</div></details>
+            </div>
 
-          <div class="problem-q"><strong>Problem ${idx + 1}:</strong> ${UI.ltr(p.questionEn)}</div>
+            <div class="problem-q problem-question-card"><span class="chapter-section-kicker ar-block">السؤال — خُد نفس واقرأ المطلوب</span><strong>مسألة ${idx + 1}</strong><div class="problem-question-ar switchable-ar ar-block">${UI.mixed(guide.question || p.typeAr)}</div><details><summary>صياغة السؤال الأصلية بالإنجليزي</summary><div>${UI.ltr(p.questionEn)}</div></details></div>
 
-          <ol class="steps-list">
-            ${p.steps.map((s) => `<li>${UI.ltr(s)}</li>`).join("")}
-          </ol>
+            <section class="solution-steps-section"><div class="chapter-section-heading"><span>🪜</span><div><span class="chapter-section-kicker ar-block">امشي معايا بالترتيب</span><span class="chapter-section-kicker en-only-label en">Follow the sequence</span><h4 class="ar-block">الحل خطوة خطوة</h4><h4 class="en-only-label en">Step-by-step solution</h4></div></div>
+              <div class="solution-step-cards">${p.steps.map((s, stepIdx) => `<article class="solution-step-card"><span>${String(stepIdx + 1).padStart(2, "0")}</span><div><p class="solution-step-ar switchable-ar ar-block">${UI.mixed((guide.steps || [])[stepIdx] || "بصّ على الخطوة، وطبّق القانون المكتوب مع الحفاظ على الوحدات.")}</p><details><summary>الحساب الأصلي بالإنجليزي</summary><div>${UI.ltr(s)}</div></details></div></article>`).join("")}</div>
+            </section>
 
-          <div class="def-box" style="margin-top:12px;background:#ecfdf5;border-left-color:#16a34a;">
-            <strong>Final Answer:</strong> <span class="mono" style="font-weight:700;color:#14532d;">${UI.esc(p.finalAnswer)}</span>
-          </div>
-        </div>
-      `).join("");
+            <div class="def-box" style="margin-top:12px;background:#ecfdf5;border-left-color:#16a34a;">
+              <strong><span class="ar-block">✅ الإجابة في الآخر:</span><span class="en-only-label en">✅ Final answer:</span></strong> <span class="mono" style="font-weight:700;color:#14532d;">${UI.ltr(p.finalAnswer)}</span>
+            </div>
+          </div>`;
+      }).join("");
     },
 
     renderChapterMistakes(ch, body) {
@@ -1138,8 +1269,8 @@
           <h3 class="en-only-label en" dir="ltr" style="color:#dc2626;margin-bottom:14px;">⚠️ Common Mistakes in ${UI.esc(ch.shortTitleEn)}</h3>
           ${ch.mistakes.map((m) => `
             <div class="warn-box" style="margin-bottom:12px;">
-              <div class="en-block"><strong>❌ Wrong:</strong> ${UI.esc(m.wrong)}</div>
-              <div class="en-block" style="color:#14532d;margin-top:5px;"><strong>✅ Right:</strong> ${UI.esc(m.right)}</div>
+              <div class="en-block"><strong>❌ <span class="ar-block">الغلطة:</span><span class="en-only-label en">Wrong:</span></strong> ${UI.ltr(m.wrong)}</div>
+              <div class="en-block" style="color:#14532d;margin-top:5px;"><strong>✅ <span class="ar-block">الصح:</span><span class="en-only-label en">Right:</span></strong> ${UI.ltr(m.right)}</div>
               <div class="ar-block" style="margin-top:5px;color:#7f1d1d;">💡 ${UI.esc(m.arTip)}</div>
               <div style="margin-top:6px;"><span class="source-tag">${UI.esc(m.source)}</span></div>
             </div>
@@ -2211,5 +2342,14 @@
   };
 
   window.App = App;
-  document.addEventListener("DOMContentLoaded", () => App.init());
+  document.addEventListener("DOMContentLoaded", () => {
+    App.init();
+    if (new URLSearchParams(window.location.search).has("chapter-preview")) {
+      const overlay = document.getElementById("startOverlay");
+      if (overlay) overlay.classList.add("dismissed");
+      const tab = new URLSearchParams(window.location.search).get("chapter-preview") || "summary";
+      const validTabs = ["scratch", "summary", "formulas", "problems", "mistakes"];
+      App.navigate("chapter", "ch1", validTabs.includes(tab) ? tab : "summary");
+    }
+  });
 })();
