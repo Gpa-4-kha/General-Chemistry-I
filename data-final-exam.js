@@ -637,8 +637,8 @@ window.CHEM_DATA.finalExam = {
       questionEn: "The Cl−Kr−Cl bond angle between adjacent Cl atoms in KrCl₄ is closest to:",
       options: ["90°", "109.5°", "120°", "180°"],
       correctIndex: 0,
-      whyRightEn: "KrCl₄ has 8 + 4(7) = 36 valence e⁻ → 4 bonding pairs + 2 lone pairs on Kr (AX₄E₂, octahedral electron geometry, square planar molecular shape like XeF₄) → adjacent Cl−Kr−Cl angles are 90°.",
-      whyRightAr: "KrCl₄ زي XeF₄ بالظبط: 36 إلكترون، صيغته AX₄E₂ وشكله مربع مستوي (Square planar)، فالزوايا بين ذرات الكلور المتجاورة 90°.",
+      whyRightEn: "Treat KrCl₄ as a hypothetical VSEPR exercise: 8 + 4(7) = 36 valence e⁻ → 4 bonding pairs + 2 lone pairs on Kr (AX₄E₂, octahedral electron geometry, square planar molecular shape like XeF₄) → adjacent Cl−Kr−Cl angles are 90°. This is a formal geometry model, not a claim that stable KrCl₄ is an established compound.",
+      whyRightAr: "اعتبر KrCl₄ هنا مثالًا افتراضيًا للتدريب على VSEPR: 36 إلكترون تكافؤ، وصيغته AX₄E₂؛ هندسة الإلكترونات ثمانيّة الأوجه والشكل الجزيئي مربع مستوٍ، فالزاوية بين ذرتي كلور متجاورتين 90°. ده نموذج هندسي افتراضي، مش تأكيد إن KrCl₄ مركب مستقر ومعروف.",
       whyWrong: [
         null,
         "109.5° is tetrahedral (AX₄ with 0 lone pairs), ignoring the 2 lone pairs on Kr. (ده للرباعي الأوجه لما مفيش أزواج حرة)",
@@ -1071,8 +1071,8 @@ window.CHEM_DATA.finalExam = {
         "1.37 × 10⁻¹⁵ nm"
       ],
       correctIndex: 1,
-      whyRightEn: "λ = h/(mv) = (6.626 × 10⁻³⁴) / [(1.673 × 10⁻²⁷)(2.90 × 10⁸)] = 1.366 × 10⁻¹⁵ m. Converting to nm (×10⁹): 1.37 × 10⁻⁶ nm.",
-      whyRightAr: "λ = h/(mv) = 1.366 × 10⁻¹⁵ m. نضرب في 10⁹ للتحويل لنانومتر ← 1.37 × 10⁻⁶ nm.",
+      whyRightEn: "Using the nonrelativistic de Broglie relation taught in the course, λ = h/(mv) = (6.626 × 10⁻³⁴) / [(1.673 × 10⁻²⁷)(2.90 × 10⁸)] = 1.366 × 10⁻¹⁵ m = 1.37 × 10⁻⁶ nm. Note: 2.90 × 10⁸ m/s is about 0.967c, so this is the course's classical approximation; a physically accurate value at this speed requires relativistic momentum.",
+      whyRightAr: "باستخدام علاقة de Broglie غير النسبية اللي في المقرر: λ = h/(mv) = 1.366 × 10⁻¹⁵ m = 1.37 × 10⁻⁶ nm. ملاحظة: السرعة المعطاة تساوي تقريبًا 0.967 من سرعة الضوء، فالناتج ده تقريب المقرر الكلاسيكي؛ الحساب الفيزيائي الدقيق عند السرعة دي يحتاج الزخم النسبي.",
       whyWrong: [
         "1.37 × 10⁻³ nm is off by 10³ (used 10¹² pm conversion instead of 10⁹ nm). (حوّل لبيكومتر بدل نانومتر)",
         null,
