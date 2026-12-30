@@ -389,6 +389,14 @@
       });
     },
 
+    contextNote(str) {
+      const value = String(str ?? "");
+      if (/[\u0590-\u08FF]/u.test(value)) {
+        return `<div class="ar-block" dir="rtl"><strong>ملاحظة / معطيات:</strong><br>${this.mixed(value)}</div>`;
+      }
+      return `<div class="en-block" dir="ltr"><strong>Context / Given:</strong><br>${this.ltr(value)}</div>`;
+    },
+
     lessonBlocks(html) {
       const parts = String(html || "").split(/<br\s*\/?\s*>/i).map((part) => part.trim()).filter(Boolean);
       return parts.map((part, index) => {
@@ -1575,7 +1583,7 @@
                 <span class="source-tag">${this.zumdahlIndex + 1} / ${filteredIndices.length}</span>
               </div>
 
-              ${q.context ? `<div class="def-box" style="margin-bottom:10px;background:#fffbeb;border-left-color:#f59e0b;white-space:pre-line;"><strong>Context / Given:</strong>\n${UI.ltr(q.context)}</div>` : ""}
+              ${q.context ? `<div class="def-box" style="margin-bottom:10px;background:#fffbeb;border-left-color:#f59e0b;white-space:pre-line;">${UI.contextNote(q.context)}</div>` : ""}
 
               <div class="quiz-q-text">${UI.ltr(q.questionEn)}</div>
 
@@ -2325,7 +2333,7 @@
                   <tr>
                     <td><strong>${UI.esc(e.file)}</strong></td>
                     <td style="color:#b91c1c;">${UI.esc(e.printed)}</td>
-                    <td style="color:#15803d;"><strong>${UI.esc(e.correct)}</strong><div class="ar-block" style="color:#475569;font-size:0.8rem;margin-top:3px;">${UI.esc(e.arNote)}</div></td>
+                    <td style="color:#15803d;"><strong>${UI.esc(e.correct)}</strong><div class="ar-block" dir="rtl" style="color:#475569;font-size:0.8rem;margin-top:3px;">${UI.mixed(e.arNote)}</div></td>
                   </tr>
                 `).join("")}
               </tbody>
