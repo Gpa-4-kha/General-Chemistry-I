@@ -539,7 +539,7 @@ window.CHEM_DATA.zumdahlChapters.z_ch1 = {
       options: ["0.00649", "6.49", "6490", "0.0649", "0.000649"],
       correctIndex: 0,
       whyRightEn: "Exponent −3 means move the decimal point 3 places to the LEFT: 6.49 → 0.00649.",
-      whyRightAr: "الأس −3 يعني نحرك العلامة 3 خانات شمال ← 0.00649.",
+      whyRightAr: "في العدد 6.49 × 10⁻³، الأس −3 يعني نحرك العلامة 3 خانات شمال ← 0.00649.",
       whyWrong: [
         null,
         "6.49 = 6.49 × 10⁰ (didn't apply 10⁻³). (مطبقش 10⁻³)",
@@ -559,7 +559,7 @@ window.CHEM_DATA.zumdahlChapters.z_ch1 = {
       options: ["237000", "0.0000237", "0.000237", "23700", "2370"],
       correctIndex: 3,
       whyRightEn: "Exponent +4 means move the decimal point 4 places to the RIGHT: 2.37 → 23,700.",
-      whyRightAr: "الأس +4 يعني نحرك العلامة 4 خانات يمين ← 23700.",
+      whyRightAr: "في العدد 2.37 × 10⁴، الأس +4 يعني نحرك العلامة 4 خانات يمين ← 23700.",
       whyWrong: [
         "237,000 = 2.37 × 10⁵ (moved 5 places). (حرّك 5 خانات)",
         "0.0000237 = 2.37 × 10⁻⁵ (moved left 5 places). (أس سالب غلط)",
