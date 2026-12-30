@@ -397,6 +397,13 @@
       return `<div class="en-block" dir="ltr"><strong>Context / Given:</strong><br>${this.ltr(value)}</div>`;
     },
 
+    explanationText(str) {
+      const value = String(str ?? "");
+      return /[\u0590-\u08FF]/u.test(value)
+        ? `<span class="ar-block" dir="rtl">${this.mixed(value)}</span>`
+        : `<span class="en-block" dir="ltr">${this.ltr(value)}</span>`;
+    },
+
     lessonBlocks(html) {
       const parts = String(html || "").split(/<br\s*\/?\s*>/i).map((part) => part.trim()).filter(Boolean);
       return parts.map((part, index) => {
@@ -420,7 +427,7 @@
           return `
             <div class="wrong-reason-item">
               <strong class="en" dir="ltr">❌ ${LETTERS[idx]} (${this.ltr(opt)}):</strong>${pickedMark}
-              <span class="en-block" style="display:block;margin-top:2px;">${this.ltr(reason)}</span>
+              <span style="display:block;margin-top:2px;">${this.explanationText(reason)}</span>
             </div>`;
         })
         .join("");
@@ -431,7 +438,7 @@
             ${
               isRight
                 ? `✅ <span class="ar">إجابة صحيحة! عاش يا بطل — وده السبب عشان تتأكد إنك فاهم مش هابد:</span><span class="en-only-label en">Correct! Here is the full reasoning:</span>`
-                : `💡 <span class="ar">قريبة! الإجابة الصح هي <strong>${correctLetter}</strong> — ركّز في السبب عشان متغلطش فيها في الفاينل:</span><span class="en-only-label en">Not quite — Correct answer is <strong>${correctLetter}</strong>:</span>`
+                : `💡 <span class="ar">قريبة! الإجابة الصح هي <strong><bdi dir="ltr">${correctLetter}</bdi></strong> — ركّز في السبب عشان متغلطش فيها في الفاينل:</span><span class="en-only-label en">Not quite — Correct answer is <strong><bdi dir="ltr">${correctLetter}</bdi></strong>:</span>`
             }
           </div>
 
