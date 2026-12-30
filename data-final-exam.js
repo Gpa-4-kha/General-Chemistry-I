@@ -29,7 +29,7 @@ window.CHEM_DATA.finalExam = {
       whyRightEn: "NaCl is a pure substance composed of two different elements (Na and Cl) chemically combined in a fixed 1:1 ratio.",
       whyRightAr: "ملح الطعام NaCl مادة نقية بتتكون من عنصرين مختلفين متحدين كيميائياً بنسبة ثابتة، يعني مركب (Compound).",
       whyWrong: [
-        "Air is a homogeneous mixture of gases (N₂, O₂, Ar, CO₂), separable physically. (الهواء مخلوط متجانس مش مركب)",
+        "Air is a homogeneous mixture of gases (N₂, O₂, Ar, CO₂), separable physically. O₂ itself is a molecular element, not a compound, because it contains only oxygen atoms; a compound contains atoms of at least two different elements. (الهواء مخلوط متجانس مش مركب. وخلي بالك: O₂ عنصر جزيئي مش مركب لأنه مكوّن من ذرات أكسجين بس؛ المركب لازم يحتوي على نوعين مختلفين من العناصر على الأقل.)",
         "H₂ contains only one kind of atom, so it is a molecular element. (H₂ عنصر لأنه نوع واحد من الذرات)",
         null,
         "Brass (Cu–Zn) is a substitutional alloy (homogeneous mixture), not a compound. (النحاس الأصفر سبيكة/مخلوط متجانس)"
