@@ -284,25 +284,25 @@ window.CHEM_DATA.chapters.ch3 = {
     {
       wrong: "Forgetting to convert nm → m in c = λν or E = hc/λ, OR forgetting to convert g → kg in λ = h/(mv).",
       right: "Always use SI base units: λ in m (×10⁻⁹ from nm), m in kg (×10⁻³ from g), v in m/s.",
-      arTip: "أشهر غلطة بتضيع مسائل شابتر 3: نسيان تحويل nm إلى m أو g إلى kg!",
+      arTip: "أشهر غلطة هنا إنك تدخل nm أو g في القانون زي ما هما؛ حوّل الطول لـ m والكتلة لـ kg الأول عشان تستخدم SI units.",
       source: "Zumdahl Ch.7 Q10 & Q28"
     },
     {
       wrong: "Writing Cr as [Ar]4s²3d⁴ or Cu as [Ar]4s²3d⁹, or removing 3d electrons before 4s when forming Fe²⁺/Fe³⁺.",
       right: "Cr = [Ar]4s¹3d⁵, Cu = [Ar]4s¹3d¹⁰; transition metal cations ALWAYS lose 4s BEFORE 3d (Fe³⁺ = [Ar]3d⁵)!",
-      arTip: "احفظ Cr وCu كاستثناءات، وافتكر دايماً نشيل من 4s قبل 3d في الكاتيونات!",
+      arTip: "خد بالك إن Cr وCu استثناءين في electron configuration، ولما يعملوا cations الإلكترونات بتطلع من 4s قبل 3d.",
       source: "Zumdahl Ch.7 Q88–90 & Q168"
     },
     {
       wrong: "Allowing l = n (e.g., 1p or n=3, l=3) or negative l values (e.g., l = −5).",
       right: "l MUST satisfy 0 ≤ l ≤ n − 1 (never negative and never equal to n!).",
-      arTip: "أول ما تشوف سؤال أعداد كم، راجع 3 شروط في ثانية: l ≥ 0، وl < n، و|mₗ| ≤ l، وmₛ = ±½.",
+      arTip: "قبل ما تختار orbital، راجع الشروط: l ≥ 0، وl < n، و|mₗ| ≤ l، وmₛ = ±½؛ لو شرط وقع يبقى الاختيار مستحيل.",
       source: "Zumdahl Ch.7 Q42, Q49, Q54, Q56"
     },
     {
       wrong: "Confusing number of orbitals (2l+1 or n²) with maximum number of electrons (2(2l+1) or 2n²).",
       right: "Shell n: n² ORBITALS and 2n² ELECTRONS. Subshell l: (2l+1) ORBITALS and 2(2l+1) ELECTRONS.",
-      arTip: "اقرأ كويس هو عايز orbitals ولا electrons (الفرق ضرب في 2)!",
+      arTip: "اقرأ المطلوب: عدد orbitals ولا عدد electrons؟ عدد الإلكترونات ضعف عدد الـ orbitals، فماتنساش تضرب في 2.",
       source: "Zumdahl Ch.7 Q40, Q48, Q50, Q55"
     }
   ],
@@ -699,25 +699,25 @@ window.CHEM_DATA.chapters.ch4 = {
     {
       wrong: "Saying IE₁(Al) > IE₁(Mg) or IE₁(O) > IE₁(N) by blindly following the left-to-right trend.",
       right: "Always remember the two dips: Mg > Al (Be > B) and N > O (P > S)!",
-      arTip: "الاستثناءين دول بيتكرروا في كل امتحان تقريباً: Mg > Al وN > O!",
+      arTip: "في ionization energy افتكر الاستثناءين: Mg أعلى من Al، وN أعلى من O؛ ماتمشيش على الاتجاه العام من غير ما تراجعهم.",
       source: "Zumdahl Ch.7 Q100, Q111, Q170"
     },
     {
       wrong: "Calling NH₃ 'tetrahedral' or I₃⁻ 'sp hybridized' by confusing electron geometry with molecular shape.",
       right: "NH₃ has tetrahedral ELECTRON geometry but TRIGONAL PYRAMIDAL shape; I₃⁻ is LINEAR in shape but has 5 domains (dsp³ hybridized)!",
-      arTip: "اقرأ كويس: التهجين والهندسة الإلكترونية بيعدّوا الأزواج الحرة، أما الشكل الجزيئي بيبص على الذرات بس!",
+      arTip: "في electron geometry والـ hybridization عدّ كل electron domains، ومنها lone pairs؛ molecular shape بيبص على أماكن الذرات المرتبطة بس.",
       source: "Zumdahl Ch.8 Q140 & Ch.9 Q6"
     },
     {
       wrong: "Assuming XeF₂ or XeF₄ is polar just because the central atom has lone pairs.",
       right: "AX₂E₃ (XeF₂, I₃⁻ — linear) and AX₄E₂ (XeF₄, ICl₄⁻ — square planar) have symmetrically opposite bonds and ARE NONPOLAR!",
-      arTip: "استثناءات القطبية الذهبية: XeF₂ وI₃⁻ وXeF₄ وICl₄⁻ غير قطبيين رغم وجود أزواج حرة!",
+      arTip: "وجود lone pairs لوحده مش معناه إن الجزيء polar؛ XeF₂ وI₃⁻ خطيين، وXeF₄ وICl₄⁻ مربعين مستويين، فالعزوم بتتلغي.",
       source: "Zumdahl Ch.8 Q79, Q92, Q138"
     },
     {
       wrong: "Thinking C₂ is paramagnetic or F₂ is paramagnetic, or that removing an e⁻ from O₂ weakens the bond.",
       right: "C₂ is DIAMAGNETIC (π₂p⁴); F₂ is DIAMAGNETIC (π*₂p⁴); O₂ → O₂⁺ removes an ANTIBONDING π*₂p e⁻, making O₂⁺ STRONGER (BO 2.5) and SHORTER!",
-      arTip: "في MOT ركّز: C₂ وF₂ دايامغناطيسيين، وإزالة إلكترون من O₂ بتقوّيه (BO = 2.5)!",
+      arTip: "في MOT، C₂ وF₂ diamagnetic؛ ولما تشيل إلكترون من O₂ بتشيل إلكترون antibonding، فالرابطة تقوى ويصير BO = 2.5.",
       source: "Zumdahl Ch.9 Q58, Q67, Q73–74"
     }
   ],
@@ -997,19 +997,19 @@ window.CHEM_DATA.chapters.ch5 = {
     {
       wrong: "Saying Lithium reacts the fastest with water because it is the strongest reducing agent.",
       right: "Li is the strongest reducing agent (thermodynamics) yet reacts the SLOWEST with water in Group 1A (kinetics)!",
-      arTip: "فخ مزدوج: الليثيوم أقوى عامل مختزل في 1A لكنه الأبطأ تفاعلاً مع الماء!",
+      arTip: "ما تخلطش بين reducing strength وسرعة التفاعل: Li أقوى reducing agent في Group 1A، لكنه أبطأ واحد مع المية.",
       source: "Zumdahl Ch.20 Q31–33 & Q68"
     },
     {
       wrong: "Classifying Aluminum (Al) or Selenium (Se) as metalloids, or saying all Group 3A elements are metals.",
       right: "Al is a TRUE METAL; Se is a NONMETAL; Boron (B) in Group 3A is a METALLOID!",
-      arTip: "احفظ التصنيفات التلاتة دول: Al فلز، Se لافلز، B شبه فلز!",
+      arTip: "ثبّت التصنيف: Al metal، وSe nonmetal، وB metalloid؛ ماتعتبرش كل عناصر Group 3A فلزات.",
       source: "Zumdahl Ch.20 Q6, Q11, Q62, Q158"
     },
     {
       wrong: "Treating H₃PO₃ as triprotic (3 equivalence points) or thinking Ostwald fixes N₂.",
       right: "H₃PO₃ is DIPROTIC (2 equivalence points, one non-acidic P−H bond); Ostwald starts from NH₃ (NOT N₂ fixation)!",
-      arTip: "H₃PO₃ قفزتين معايرة بس، وأوستفالد بتبدأ بالأمونيا فمش تثبيت نيتروجين!",
+      arTip: "H₃PO₃ diprotic يعني له نقطتا تكافؤ بس، مش 3؛ وعملية Ostwald بتبدأ من NH₃، مش تثبيت N₂.",
       source: "Zumdahl Ch.20 Q93 & Q103"
     }
   ],

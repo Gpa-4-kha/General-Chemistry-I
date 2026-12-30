@@ -291,25 +291,25 @@ window.CHEM_DATA.chapters.ch1 = {
     {
       wrong: "Treating 'gram' or 'liter' as SI base units.",
       right: "SI base unit of mass is KILOGRAM (kg); volume is derived (m³), not liter.",
-      arTip: "فخ مضمون في الامتحان: الوحدة الأساسية للكتلة هي kg مش g، واللتر مش وحدة أساسية!",
+      arTip: "خلي بالك: الـ gram والـ liter مش وحدات أساسية في SI؛ الوحدة الأساسية للكتلة هي kg، والحجم كمية مشتقة ووحدته m³.",
       source: "Zumdahl Ch.1 Q103–104"
     },
     {
       wrong: "Counting leading zeros as significant (e.g., saying 0.05 has 2 or 3 s.f.).",
       right: "Leading zeros NEVER count: 0.05 has ONLY 1 significant figure!",
-      arTip: "الأصفار اللي على الشمال مبتتعدش أبداً حتى لو بعد العلامة العشرية.",
+      arTip: "الأصفار اللي قبل أول رقم مش صفر مبتتحسبش significant figures؛ عشان كده 0.05 فيه رقم معنوي واحد بس.",
       source: "Zumdahl Ch.1 Q38 & Q40"
     },
     {
       wrong: "Using fewest sig figs for addition/subtraction (e.g., 12.11 + 18.0 = 30.1 → ok by chance, but 87.7 + 73.841 = 161.5 has 4 s.f., NOT 3!).",
       right: "Addition/subtraction ALWAYS uses fewest DECIMAL PLACES, which can increase or decrease total sig figs!",
-      arTip: "في الجمع والطرح بنبص على الخانات العشرية بس، مش إجمالي الأرقام المعنوية!",
+      arTip: "في الجمع والطرح قرّب على أقل عدد خانات عشرية، مش أقل عدد significant figures؛ وبعدها احسب الأرقام المعنوية من جديد.",
       source: "Zumdahl Ch.1 Q33–34 & Q108"
     },
     {
       wrong: "Forgetting to square/cube unit conversion factors in area/volume problems (e.g., 1 m³ = 10³ mm³).",
       right: "1 m³ = (10³)³ mm³ = 10⁹ mm³, and 1 in² = (2.54)² cm² = 6.4516 cm².",
-      arTip: "لو الوحدة مرفوعة لأس 2 أو 3 لازم ترفع معامل التحويل لنفس الأس!",
+      arTip: "لو بتحوّل مساحة أو حجم، ارفع معامل التحويل لنفس الأس: تربيع للمساحة وتكعيب للحجم؛ مثلاً 1 m³ = 10⁹ mm³.",
       source: "Zumdahl Ch.1 Q45–46"
     }
   ],
@@ -688,25 +688,25 @@ window.CHEM_DATA.chapters.ch2 = {
     {
       wrong: "Saying 'fewer moles' or 'fewer grams' automatically makes a reactant limiting.",
       right: "Always divide moles by the balanced equation's stoichiometric coefficient (smallest n / coeff is limiting).",
-      arTip: "لا الجرامات الأقل ولا المولات الأقل لوحدها بتحدد المتفاعل المحدد — لازم تقسم على المعامل!",
+      arTip: "ما تحكمش من الجرامات أو المولات لوحدها مين limiting reactant؛ حوّل لمولات واقسم على معامل كل مادة في المعادلة الموزونة.",
       source: "Zumdahl Ch.3 Q121–122"
     },
     {
       wrong: "Counting electrons inside the nucleus (e.g., saying nucleus of ¹¹²In has 49 p, 63 n, 49 e).",
       right: "The nucleus contains ONLY protons and neutrons (electrons are outside!).",
-      arTip: "اقرأ السؤال كويس: لو قال 'in its nucleus' استبعد الإلكترونات فوراً!",
+      arTip: "لو السؤال قال in its nucleus، احسب protons وneutrons بس؛ الإلكترونات برّه النواة وماتدخلش في العدد.",
       source: "Zumdahl Ch.3 Q2"
     },
     {
       wrong: "Forgetting to multiply by atom subscripts when asked for ATOMS in a compound (e.g., 3 H in NH₃, 2 N in NH₄NO₃, 8 O in Ca₃(PO₄)₂).",
       right: "Always multiply moles of molecules/formula units by the exact number of atoms of that element in the formula!",
-      arTip: "لو سألك عن عدد ذرات عنصر جوه مركب، اضرب في عدد ذراته في الصيغة (وفي Ca₃(PO₄)₂ الأكسجين 8 مش 4!).",
+      arTip: "لو المطلوب عدد ذرات عنصر في المركب، اضرب في الـ subscript بعد ما توزّع الأقواس؛ في Ca₃(PO₄)₂ عندك 8 ذرات O مش 4.",
       source: "Zumdahl Ch.3 Q20, Q22, Q140"
     },
     {
       wrong: "Adding Greek prefixes or Roman numerals to fixed-charge ionic compounds (e.g., aluminum(III) oxide or magnesium dihydroxide).",
       right: "Use NO Roman numerals for Group 1A, 2A, Al³⁺ and NO Greek prefixes for any ionic compound!",
-      arTip: "الأيوني ثابت التكافؤ بلا بادئات وبلا أرقام رومانية!",
+      arTip: "في ionic compounds ذات الشحنة الثابتة، زي عناصر Group 1A و2A وAl³⁺، ما تستخدمش Roman numerals ولا Greek prefixes.",
       source: "Zumdahl Ch.2 Q49, Q51, Q106"
     }
   ],

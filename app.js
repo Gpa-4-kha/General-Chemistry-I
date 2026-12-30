@@ -1159,16 +1159,16 @@
           ${l.examTip ? `
               <div class="tip-box">
               <strong><span class="ar-block">★ تريكة الامتحان:</span><span class="en-only-label en">★ Exam tip:</span></strong>
-              <div class="en-block" style="margin-top:4px;">${UI.esc(l.examTip.en)}</div>
-              <div class="switchable-ar ar-block" style="margin-top:4px;">${UI.esc(l.examTip.ar)}</div>
+              <div class="switchable-ar ar-block lesson-tip-ar" dir="rtl" style="margin-top:4px;">${UI.mixed(l.examTip.ar)}</div>
+              <div class="en-block explanation-en-text" dir="ltr" style="margin-top:4px;">${UI.ltr(l.examTip.en)}</div>
             </div>
           ` : ""}
 
           ${l.warning ? `
             <div class="warn-box">
               <strong><span class="ar-block">⚠️ خلي بالك من الغلطة دي:</span><span class="en-only-label en">⚠️ Watch for this mistake:</span></strong>
-              <div class="en-block" style="margin-top:4px;">${UI.esc(l.warning.en)}</div>
-              <div class="switchable-ar ar-block" style="margin-top:4px;">${UI.esc(l.warning.ar)}</div>
+              <div class="switchable-ar ar-block lesson-tip-ar" dir="rtl" style="margin-top:4px;">${UI.mixed(l.warning.ar)}</div>
+              <div class="en-block explanation-en-text" dir="ltr" style="margin-top:4px;">${UI.ltr(l.warning.en)}</div>
             </div>
           ` : ""}
         </article>
@@ -1294,9 +1294,9 @@
           <h3 class="en-only-label en" dir="ltr" style="color:#dc2626;margin-bottom:14px;">⚠️ Common Mistakes in ${UI.esc(ch.shortTitleEn)}</h3>
           ${ch.mistakes.map((m) => `
             <div class="warn-box" style="margin-bottom:12px;">
-              <div class="en-block"><strong>❌ <span class="ar-block">الغلطة:</span><span class="en-only-label en">Wrong:</span></strong> ${UI.ltr(m.wrong)}</div>
-              <div class="en-block" style="color:#14532d;margin-top:5px;"><strong>✅ <span class="ar-block">الصح:</span><span class="en-only-label en">Right:</span></strong> ${UI.ltr(m.right)}</div>
-              <div class="ar-block" style="margin-top:5px;color:#7f1d1d;">💡 ${UI.esc(m.arTip)}</div>
+              <div class="ar-block mistake-ar-tip" dir="rtl" style="margin-top:5px;color:#7f1d1d;">💡 <strong>التريكة بالمصري:</strong> ${UI.mixed(m.arTip)}</div>
+              <div class="en-block explanation-en-text" dir="ltr"><strong>❌ Wrong:</strong> ${UI.ltr(m.wrong)}</div>
+              <div class="en-block explanation-en-text" dir="ltr" style="color:#14532d;margin-top:5px;"><strong>✅ Right:</strong> ${UI.ltr(m.right)}</div>
               <div style="margin-top:6px;"><span class="source-tag">${UI.esc(m.source)}</span></div>
             </div>
           `).join("")}
@@ -2327,9 +2327,9 @@
               <h3 class="ar" style="color:${ch.color};margin:14px 0 8px;">${ch.icon} ${UI.esc(ch.titleAr)}</h3>
               ${ch.mistakes.map((m) => `
                 <div class="warn-box" style="margin-bottom:10px;">
-                  <div class="en-block"><strong>❌ Wrong:</strong> ${UI.esc(m.wrong)}</div>
-                  <div class="en-block" style="color:#14532d;margin-top:4px;"><strong>✅ Right:</strong> ${UI.esc(m.right)}</div>
-                  <div class="ar-block" style="margin-top:4px;">💡 ${UI.esc(m.arTip)}</div>
+                  <div class="ar-block mistake-ar-tip" dir="rtl" style="margin-top:4px;">💡 <strong>التريكة بالمصري:</strong> ${UI.mixed(m.arTip)}</div>
+                  <div class="en-block explanation-en-text" dir="ltr"><strong>❌ Wrong:</strong> ${UI.ltr(m.wrong)}</div>
+                  <div class="en-block explanation-en-text" dir="ltr" style="color:#14532d;margin-top:4px;"><strong>✅ Right:</strong> ${UI.ltr(m.right)}</div>
                   <div style="margin-top:6px;"><span class="source-tag">${UI.esc(m.source)}</span></div>
                 </div>
               `).join("")}

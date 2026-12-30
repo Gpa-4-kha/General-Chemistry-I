@@ -1522,6 +1522,10 @@ body.hide-ar .explain-panel .en-only-label {
   display: inline;
 }
 
+body.hide-ar .mistake-ar-tip {
+  display: none;
+}
+
 .explain-panel {
   margin-top: 16px;
   border-radius: 15px;
