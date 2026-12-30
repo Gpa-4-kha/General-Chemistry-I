@@ -293,6 +293,14 @@
         .replace(/"/g, "&quot;");
     },
 
+    ltr(str) {
+      return `<bdi dir="ltr">${this.esc(str)}</bdi>`;
+    },
+
+    mixed(str) {
+      return this.esc(str).replace(/[A-Za-z0-9][A-Za-z0-9 _.,+−\-*/=<>≤≥≈×÷%()\[\]{}|^₂₃₄₅₆₇₈₉₀₁⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻→⇌°μΩÅ]+/g, (run) => `<bdi dir="ltr">${run}</bdi>`);
+    },
+
     renderOptionExplanation(q, userIdx) {
       const isRight = userIdx === q.correctIndex;
       const correctLetter = LETTERS[q.correctIndex] || "?";
@@ -303,8 +311,8 @@
           const pickedMark = idx === userIdx ? " <strong style='color:#dc2626;'>(اختيارك)</strong>" : "";
           return `
             <div class="wrong-reason-item">
-              <strong class="en" dir="ltr">❌ ${LETTERS[idx]} (${this.esc(opt)}):</strong>${pickedMark}
-              <span class="en-block" style="display:block;margin-top:2px;">${this.esc(reason)}</span>
+              <strong class="en" dir="ltr">❌ ${LETTERS[idx]} (${this.ltr(opt)}):</strong>${pickedMark}
+              <span class="en-block" style="display:block;margin-top:2px;">${this.ltr(reason)}</span>
             </div>`;
         })
         .join("");
@@ -323,8 +331,8 @@
             <div style="font-weight:800;color:#15803d;margin-bottom:4px;">
               ✅ <span class="ar">ليه الإجابة (${correctLetter}) صح؟</span><span class="en-only-label en">Why (${correctLetter}) is Correct:</span>
             </div>
-            <div class="en-block" style="margin-bottom:4px;">${this.esc(q.whyRightEn)}</div>
-            <div class="ar-block" style="color:#065f46;font-size:0.88rem;">${this.esc(q.whyRightAr)}</div>
+            <div class="en-block" style="margin-bottom:4px;">${this.ltr(q.whyRightEn)}</div>
+            <div class="ar-block" style="color:#065f46;font-size:0.88rem;">${this.mixed(q.whyRightAr)}</div>
           </div>
 
           <div style="font-weight:800;color:#991b1b;font-size:0.86rem;margin:8px 0 6px;">
@@ -767,7 +775,7 @@
               <span class="ch-badge" style="background:${window.CHEM_DATA.chapters[q.chapterId].color};">${window.CHEM_DATA.chapters[q.chapterId].shortTitleEn}</span>
               <span class="source-tag">${UI.esc(q.source)}</span>
             </div>
-            <div class="quiz-q-text">${st.index + 1}. ${UI.esc(q.questionEn)}</div>
+            <div class="quiz-q-text">${st.index + 1}. ${UI.ltr(q.questionEn)}</div>
             <div class="quiz-options">
               ${q.options.map((opt, idx) => {
                 let cls = "";
@@ -778,7 +786,7 @@
                 return `
                   <button class="quiz-opt-btn ${cls}" ${answered ? "disabled" : ""} onclick="App.answerPlacement(${idx})">
                     <span class="opt-letter">${LETTERS[idx]}</span>
-                    <span>${UI.esc(opt)}</span>
+                    <span>${UI.ltr(opt)}</span>
                   </button>`;
               }).join("")}
             </div>
@@ -1076,7 +1084,7 @@
         <div class="formula-grid">
           ${ch.formulas.map((f) => `
             <div class="formula-card">
-              <div class="formula-eq">${UI.esc(f.eq)}</div>
+              <div class="formula-eq">${UI.ltr(f.eq)}</div>
               <div class="formula-body">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
                   <div class="formula-name en-block">${UI.esc(f.nameEn)}</div>
@@ -1110,10 +1118,10 @@
             <div class="en-block" style="margin-top:4px;font-size:0.85rem;color:#5b21b6;"><strong>Spot it:</strong> ${UI.esc(p.howToSpotEn)}</div>
           </div>
 
-          <div class="problem-q"><strong>Problem ${idx + 1}:</strong> ${UI.esc(p.questionEn)}</div>
+          <div class="problem-q"><strong>Problem ${idx + 1}:</strong> ${UI.ltr(p.questionEn)}</div>
 
           <ol class="steps-list">
-            ${p.steps.map((s) => `<li>${UI.esc(s)}</li>`).join("")}
+            ${p.steps.map((s) => `<li>${UI.ltr(s)}</li>`).join("")}
           </ol>
 
           <div class="def-box" style="margin-top:12px;background:#ecfdf5;border-left-color:#16a34a;">
@@ -1178,7 +1186,7 @@
               <span class="ch-badge" style="background:${ch.color};">Q${st.index + 1}</span>
               <span class="source-tag">${UI.esc(q.source)}</span>
             </div>
-            <div class="quiz-q-text">${UI.esc(q.questionEn)}</div>
+            <div class="quiz-q-text">${UI.ltr(q.questionEn)}</div>
             <div class="quiz-options">
               ${q.options.map((opt, idx) => {
                 let cls = "";
@@ -1189,7 +1197,7 @@
                 return `
                   <button class="quiz-opt-btn ${cls}" ${answered ? "disabled" : ""} onclick="App.answerChapterQuiz(${idx})">
                     <span class="opt-letter">${LETTERS[idx]}</span>
-                    <span>${UI.esc(opt)}</span>
+                    <span>${UI.ltr(opt)}</span>
                   </button>`;
               }).join("")}
             </div>
@@ -1436,9 +1444,9 @@
                 <span class="source-tag">${this.zumdahlIndex + 1} / ${filteredIndices.length}</span>
               </div>
 
-              ${q.context ? `<div class="def-box" style="margin-bottom:10px;background:#fffbeb;border-left-color:#f59e0b;white-space:pre-line;"><strong>Context / Given:</strong>\n${UI.esc(q.context)}</div>` : ""}
+              ${q.context ? `<div class="def-box" style="margin-bottom:10px;background:#fffbeb;border-left-color:#f59e0b;white-space:pre-line;"><strong>Context / Given:</strong>\n${UI.ltr(q.context)}</div>` : ""}
 
-              <div class="quiz-q-text">${UI.esc(q.questionEn)}</div>
+              <div class="quiz-q-text">${UI.ltr(q.questionEn)}</div>
 
               <div class="quiz-options">
                 ${q.options.map((opt, idx) => {
@@ -1450,7 +1458,7 @@
                   return `
                     <button class="quiz-opt-btn ${cls}" ${answered ? "disabled" : ""} onclick="App.answerZumdahl('${zKey}', '${q.id}', ${idx})">
                       <span class="opt-letter">${LETTERS[idx]}</span>
-                      <span>${UI.esc(opt)}</span>
+                      <span>${UI.ltr(opt)}</span>
                     </button>`;
                 }).join("")}
               </div>
@@ -1677,7 +1685,7 @@
                 </div>
                 <span class="source-tag">${UI.esc(q.source)}</span>
               </div>
-              <div class="quiz-q-text">${att.currentIndex + 1}. ${UI.esc(q.questionEn)}</div>
+              <div class="quiz-q-text">${att.currentIndex + 1}. ${UI.ltr(q.questionEn)}</div>
               <div class="quiz-options">
                 ${q.options.map((opt, idx) => {
                   let cls = "";
@@ -1690,7 +1698,7 @@
                   return `
                     <button class="quiz-opt-btn ${cls}" ${showFeedback ? "disabled" : ""} onclick="App.answerFinalMcq('${q.id}', ${idx})">
                       <span class="opt-letter">${LETTERS[idx]}</span>
-                      <span>${UI.esc(opt)}</span>
+                      <span>${UI.ltr(opt)}</span>
                     </button>`;
                 }).join("")}
               </div>
@@ -1912,7 +1920,7 @@
                   <span class="ch-badge" style="background:${ch.color};">خطأ #${idx + 1} • ${ch.shortTitleEn}</span>
                   <button class="btn btn-sm btn-outline" onclick="App.goToTopic('${it.chapterId}','${it.topicId}')">📖 راجع الشرح</button>
                 </div>
-                <div class="quiz-q-text" style="font-size:0.95rem;">${UI.esc(it.q.questionEn)}</div>
+                <div class="quiz-q-text" style="font-size:0.95rem;">${UI.ltr(it.q.questionEn)}</div>
                 ${UI.renderOptionExplanation(it.q, it.userIdx)}
               </div>`;
           }).join("")
@@ -2108,8 +2116,8 @@
           <div class="formula-grid">
             ${data.conversions.map((cv) => `
               <div class="def-box" style="margin:0;">
-                <div class="mono" style="font-weight:700;color:#1e3a8a;">${UI.esc(cv.eq)}</div>
-                <div style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">${UI.esc(cv.note)}</div>
+                <div class="mono" style="font-weight:700;color:#1e3a8a;">${UI.ltr(cv.eq)}</div>
+                <div style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">${UI.ltr(cv.note)}</div>
               </div>
             `).join("")}
           </div>
@@ -2122,7 +2130,7 @@
                   <strong>${UI.esc(r.label)}</strong>
                   <span class="source-tag">${UI.esc(r.source)}</span>
                 </div>
-                <div style="margin-top:4px;">${UI.esc(r.val)}</div>
+                <div style="margin-top:4px;">${UI.ltr(r.val)}</div>
               </div>
             `).join("")}
           </div>
