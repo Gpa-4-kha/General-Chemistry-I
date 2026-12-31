@@ -79,10 +79,10 @@
       <div class="countdown-chip" id="topCountdownChip" title="الوقت المتبقي على امتحان الفاينل: الخميس 31 ديسمبر 2026 الساعة 9 صباحاً">
         <span class="cd-dot"></span>
         <span class="cd-label ar">باقي للفاينل:</span>
-        <span id="navCountdown" class="cd-time en" dir="ltr">--:--:--</span>
+        <span id="navCountdown" class="cd-time en" dir="ltr">--:--:--</span><button id="toggleFinalTimerBtn" class="timer-toggle-btn" type="button" aria-pressed="false" title="إخفاء مؤقت الفاينل" style="border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding-inline-start:8px;">⏱️ إخفاء المؤقت</button>
       </div>
 
-      <button id="toggleFinalTimerBtn" class="ctrl-btn" type="button" aria-pressed="false" title="إخفاء مؤقت الفاينل">⏱️ إخفاء المؤقت</button><div class="topbar-controls">
+      <!-- timer toggle lives inside countdown-chip --><div class="topbar-controls">
         <button id="toggleArBtn" class="ctrl-btn" title="إخفاء أو إظهار الشرح العربي للتدريب على لغة الامتحان">
           <span class="ctrl-icon">🌐</span>
           <span id="toggleArText">إخفاء العربي</span>
@@ -394,5 +394,5 @@
 
   <!-- المحرك الرئيسي -->
   <script src="app.js"></script>
-<script>(()=>{const timer=document.getElementById("topCountdownChip");const button=document.getElementById("toggleFinalTimerBtn");const key="chem1_final_timer_hidden";if(!timer||!button)return;const sync=()=>{const hidden=localStorage.getItem(key)==="1";timer.style.display=hidden?"none":"";button.textContent=hidden?"⏱️ إظهار المؤقت":"⏱️ إخفاء المؤقت";button.title=hidden?"إظهار مؤقت الفاينل":"إخفاء مؤقت الفاينل";button.setAttribute("aria-pressed",String(hidden));};button.addEventListener("click",()=>{localStorage.setItem(key,timer.style.display==="none"?"0":"1");sync();});sync();})();</script></body>
+<script>(()=>{const timer=document.getElementById("topCountdownChip");const button=document.getElementById("toggleFinalTimerBtn");const key="chem1_final_timer_hidden";if(!timer||!button)return;const sync=()=>{const hidden=localStorage.getItem(key)==="1";timer.querySelectorAll(".cd-dot,.cd-label,#navCountdown").forEach((item)=>{item.style.display=hidden?"none":"";});button.textContent=hidden?"⏱️ إظهار المؤقت":"⏱️ إخفاء المؤقت";button.title=hidden?"إظهار مؤقت الفاينل":"إخفاء مؤقت الفاينل";button.setAttribute("aria-pressed",String(hidden));};button.addEventListener("click",()=>{localStorage.setItem(key,localStorage.getItem(key)==="1"?"0":"1");sync();});sync();})();</script></body>
 </html>
