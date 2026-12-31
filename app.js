@@ -378,14 +378,23 @@
         .replace(/"/g, "&quot;");
     },
 
+    formatChemistryText(escaped) {
+      const sup = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁺": "+", "⁻": "−", "⁼": "=", "⁽": "(", "⁾": ")", "ⁿ": "n" };
+      const sub = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9", "₊": "+", "₋": "−", "₌": "=", "₍": "(", "₎": ")", "ₐ": "a", "ₑ": "e", "ₕ": "h", "ᵢ": "i", "ⱼ": "j", "ₖ": "k", "ₗ": "l", "ₘ": "m", "ₙ": "n", "ₒ": "o", "ₚ": "p", "ᵣ": "r", "ₛ": "s", "ₜ": "t", "ᵤ": "u", "ᵥ": "v", "ₓ": "x" };
+      return String(escaped)
+        .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ]+/gu, (run) => `<sup>${Array.from(run, (ch) => sup[ch]).join("")}</sup>`)
+        .replace(/[₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]+/gu, (run) => `<sub>${Array.from(run, (ch) => sub[ch]).join("")}</sub>`);
+    },
+
+
     ltr(str) {
-      return `<bdi dir="ltr">${this.esc(str)}</bdi>`;
+      return `<bdi dir="ltr">${this.formatChemistryText(this.esc(str))}</bdi>`;
     },
 
     mixed(str) {
       return this.esc(str).replace(/(?:\(|\[)?[A-Za-z0-9][A-Za-z0-9 _.,+−\-*/=<>≤≥≈×÷%()\[\]{}|^₂₃₄₅₆₇₈₉₀₁⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻→⇌°μΩÅ]+/g, (run) => {
         const content = run.replace(/\s+$/u, "");
-        return `<bdi dir="ltr">${content}</bdi>${run.slice(content.length)}`;
+        return `<bdi dir="ltr">${this.formatChemistryText(content)}</bdi>${run.slice(content.length)}`;
       });
     },
 
