@@ -82,7 +82,7 @@
         <span id="navCountdown" class="cd-time en" dir="ltr">--:--:--</span>
       </div>
 
-      <div class="topbar-controls">
+      <button id="toggleFinalTimerBtn" class="ctrl-btn" type="button" aria-pressed="false" title="إخفاء مؤقت الفاينل">⏱️ إخفاء المؤقت</button><div class="topbar-controls">
         <button id="toggleArBtn" class="ctrl-btn" title="إخفاء أو إظهار الشرح العربي للتدريب على لغة الامتحان">
           <span class="ctrl-icon">🌐</span>
           <span id="toggleArText">إخفاء العربي</span>
@@ -394,5 +394,5 @@
 
   <!-- المحرك الرئيسي -->
   <script src="app.js"></script>
-</body>
+<script>(()=>{const timer=document.getElementById("topCountdownChip");const button=document.getElementById("toggleFinalTimerBtn");const key="chem1_final_timer_hidden";if(!timer||!button)return;const sync=()=>{const hidden=localStorage.getItem(key)==="1";timer.style.display=hidden?"none":"";button.textContent=hidden?"⏱️ إظهار المؤقت":"⏱️ إخفاء المؤقت";button.title=hidden?"إظهار مؤقت الفاينل":"إخفاء مؤقت الفاينل";button.setAttribute("aria-pressed",String(hidden));};button.addEventListener("click",()=>{localStorage.setItem(key,timer.style.display==="none"?"0":"1");sync();});sync();})();</script></body>
 </html>
